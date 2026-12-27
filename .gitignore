@@ -1,0 +1,9 @@
+# installed packages and generated native projects (made on your Mac by npm install / npm run setup:native)
+node_modules/
+ios/
+android/
+# never commit keys
+.env
+*.p8
+supabase/.temp/
+.DS_Store

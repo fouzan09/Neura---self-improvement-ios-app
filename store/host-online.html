@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Put Neura online</title>
+<meta name="claude:search" content="A step-by-step setup guide for hosting the Neura brain coach web app: a free website on GitHub Pages, a Supabase database with Google and email sign-in, and the Claude function that writes each read. Type in a few values and it builds the settings file, the exact addresses to paste and direct dashboard links, while a live map of the setup lights up as each stage is done. Dark indigo with mint, like a guided setup wizard or deployment checklist.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0b22;--panel:#16153b;--panel2:#1f1d4e;--line:rgba(200,190,255,.16);--ink:#f2efff;--mute:#aca7d6;--vio:#a596ff;--mint:#5ff2cf;--warn:#ffcf70;--bad:#ff8a8a;--head:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--mint)}
+code,pre{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+html{scroll-padding-top:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{padding:30px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:500;margin:0}
+.brand svg{width:26px;height:26px}
+h1{font:600 clamp(34px,6vw,52px)/1.05 var(--head);margin:12px 0 10px}
+.lead{color:var(--mute);max-width:64ch;margin:0}
+/* live map of the setup */
+.map{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.25fr) 28px minmax(0,1fr);align-items:stretch;margin:22px 0 18px}
+.node{display:grid;align-content:start;gap:4px;padding:14px;border-radius:18px;background:var(--panel);border:1.5px dashed rgba(200,190,255,.3);transition:border-color .3s,background .3s}
+.node b{font:600 18px/1.2 var(--head)}
+.node span{font-size:13.5px;color:var(--mute);line-height:1.4}
+.node em{font-style:normal;font-size:13px;font-weight:600;color:var(--ink)}
+.node .st{justify-self:start;margin-top:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--panel2);color:var(--mute)}
+.node.lit{border-style:solid;border-color:var(--mint);background:#122a35}
+.node.lit .st{background:var(--mint);color:#06201a}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.subs i{font-style:normal;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px dashed rgba(200,190,255,.35);color:var(--mute)}
+.subs i.lit{border:1px solid var(--mint);color:var(--mint)}
+.arr{align-self:center;justify-self:center;width:100%;height:2px;background:rgba(200,190,255,.25);position:relative}
+.arr::after{content:'';position:absolute;right:0;top:-4px;border:5px solid transparent;border-left:7px solid rgba(200,190,255,.4);border-right:0}
+.arr.lit{background:var(--mint)}.arr.lit::after{border-left-color:var(--mint)}
+@media(max-width:760px){
+  .map{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 14px}
+  .arr{display:none}
+  .node{padding:11px 12px;gap:2px;border-radius:14px}
+  .node b{font-size:16px}
+  .node span,.node em{font-size:12.5px}
+  .subs{gap:4px;margin-top:4px}.subs i{font-size:11.5px;padding:2px 7px}
+  .node .st{margin-top:4px}
+}
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px;transition:width .4s}
+.prog b{font:600 18px var(--head);white-space:nowrap}
+.next{margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#e9e4ff;color:#14122e}
+.next p{margin:0;flex:1 1 260px}
+.next small{display:block;color:#4d4a72;font-size:13px}
+.next strong{font:600 20px/1.25 var(--head)}
+button.go{font:600 15px 'Inter',sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#14122e;color:#fff;cursor:pointer}
+button.go.alt{background:transparent;color:#14122e;border:1.5px solid #14122e}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.stg{all:unset;cursor:pointer;display:grid;gap:5px;padding:11px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.stg:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.stg b{font-weight:600;font-size:14px;line-height:1.25}
+.stg span{font-size:13px;color:var(--mute)}
+.stg .mini{height:5px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.stg .mini i{display:block;height:100%;background:var(--mint)}
+.stg.full{border-color:rgba(95,242,207,.45)}
+.stg.cur{background:var(--panel2);border-color:var(--vio)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.figs div{background:var(--bg);padding:16px 18px}
+.figs b{display:block;font:600 24px/1.15 var(--head);color:var(--mint)}
+.figs span{font-size:14px;color:var(--mute)}
+section.stage{padding:30px 0 6px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.sh h2{font:600 clamp(24px,4vw,32px)/1.1 var(--head);margin:0}
+.sh span{color:var(--mute);font-size:14px}
+.sh .cnt{margin-left:auto;font-weight:600;color:var(--ink)}
+.why{color:var(--mute);margin:0 0 12px;max-width:70ch}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
+.tick{width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.tick input{position:absolute;opacity:0;width:1px;height:1px}
+.tick span{width:28px;height:28px;border-radius:9px;border:2px solid var(--vio);display:grid;place-items:center;transition:background .2s}
+.tick input:checked+span{background:var(--mint);border-color:var(--mint)}
+.tick input:checked+span::after{content:'';width:8px;height:14px;border:solid #06201a;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tick input:focus-visible+span{outline:2px solid var(--mint);outline-offset:3px}
+.step h3{font:600 18px/1.3 'Inter',sans-serif;margin:10px 0 4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:rgba(165,150,255,.18);color:var(--vio);margin-left:6px;vertical-align:2px}
+.d{color:#d9d5f5;font-size:15.5px}
+.d p{margin:6px 0}
+.d ol,.d ul{margin:6px 0;padding-left:20px}
+.d li{margin:3px 0}
+.d b{color:var(--ink)}
+.flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.flds label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=email]{font:16px 'Inter',sans-serif;min-height:46px;padding:0 13px;border-radius:12px;border:1px solid var(--line2,rgba(200,190,255,.28));background:#0b0a1f;color:var(--ink);width:100%}
+input[type=text]:focus,input[type=email]:focus{outline:2px solid var(--mint);outline-offset:1px}
+.fm{font-size:13.5px;min-height:0;margin:0}
+.fm.ok{color:var(--mint)}.fm.warn{color:var(--warn)}.fm.bad{color:var(--bad);font-weight:600}
+.tgs{display:grid;gap:4px;margin-top:10px}
+.tg{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.tg input{width:22px;height:22px;accent-color:#5ff2cf;flex:none}
+.cst{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:14.5px}
+.cst.ok{background:rgba(95,242,207,.1);color:var(--mint)}
+.cst.warn{background:rgba(255,207,112,.1);color:var(--warn)}
+.cps{display:grid;gap:8px;margin-top:10px}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding:9px 9px 9px 12px;border-radius:12px;background:#0b0a1f;border:1px solid var(--line)}
+.cp small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-bottom:-4px}
+.cp pre{max-height:220px;overflow:auto;align-self:center}
+.cp button{font:600 14px 'Inter',sans-serif;min-height:40px;min-width:68px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.cp button.ok{background:var(--mint);color:#06201a;border-color:var(--mint)}
+.lk{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-weight:500;font-size:15px}
+.step.done{background:transparent}
+.step.done h3{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(172,167,214,.5)}
+.step.done .more{display:none}
+.step .body>.reopen{display:none}
+.step.done .body>.reopen{display:inline;all:unset;cursor:pointer;color:var(--vio);font-size:14px;font-weight:500;text-decoration:underline}
+.step.done.open .more{display:block}
+.after{margin:30px 0 0;padding:26px 0 40px;border-top:1px solid var(--line)}
+.after h2{font:600 26px var(--head);margin:0 0 10px}
+.after ul{padding-left:20px;color:#d9d5f5;max-width:78ch}
+.after li{margin:8px 0}
+.note{color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--mint);color:#06201a;font-weight:600;padding:12px 18px;border-radius:12px;transition:transform .25s,opacity .25s,visibility .25s;z-index:9;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap">
+  <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 18c-1-4-4-6-8-8M16 18c1-5 0-9-1-13M16 18c2-3 6-4 10-4M16 18c3 1 5 4 6 8M16 18c-3 2-6 2-9 6" fill="none" stroke="#5ff2cf" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="18" r="5" fill="#8f7cff"/><circle cx="16" cy="18" r="2.2" fill="#fff"/></svg>Neura setup guide</p>
+  <h1>Put Neura online</h1>
+  <p class="lead">About two hours, all in your web browser, no coding. At the end, anyone with your link can open Neura, sign in, and find their talks, growth and goals saved to their own account. Type your details into the boxes as you go: every address and the settings file below fill themselves in. Your progress is saved.</p>
+  <div class="map" id="map"></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="pnum"></b></div>
+  <div class="next" id="next"></div>
+  <div class="stages" id="stages"></div>
+</div></header>
+<div class="figs wrap" style="padding:0">
+  <div><b>Free</b><span>GitHub Pages website, Supabase database and sign-in, Google sign-in</span></div>
+  <div><b>About 4¢</b><span>per Claude read, from credits you buy up front</span></div>
+  <div><b>300 a day</b><span>Claude reads for the whole app at most, unless you change it: your cost ceiling</span></div>
+  <div><b>About $10 a year</b><span>a domain, only if you add email codes (Stage 7)</span></div>
+</div>
+<main class="wrap" id="list"></main>
+<div class="wrap after">
+  <h2>Once it is live</h2>
+  <ul>
+    <li><b>Keep it awake.</b> Free Supabase projects pause after 7 days with very little use. Supabase emails you about a week before, and you can restore a paused project from its dashboard. Paid plans never pause.</li>
+    <li><b>Watch Claude costs in the first week:</b> Claude Console, Usage. To spend less, add the secret <code>NEURA_MODEL</code> with the value <code>claude-sonnet-5-5</code> (about half the price). No website change needed.</li>
+    <li><b>Changing something later:</b> in your repository, Add file, Upload files, and drag in the changed files. Files with the same name are replaced, and the site updates in a minute or two.</li>
+    <li><b>Your own address:</b> GitHub Pages can use a domain you own (Settings, Pages, Custom domain). Then put the new address into Supabase's URL Configuration and Google's branding links.</li>
+    <li><b>See who signed up:</b> Supabase, Authentication, Users. People can delete their own account in Neura (You, Your data).</li>
+    <li><b>Want it on the App Store too?</b> The <a href="https://claude.ai/artifact/An8rehLZA9vfNouQBmFy3U" target="_blank" rel="noopener">App Store checklist</a> picks up from here: the database, sign-in and Claude you set up today are the same ones the iPhone app uses.</li>
+  </ul>
+  <p class="note">The same steps, in more detail, are in LAUNCH.md inside your Neura folder.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const L = {"sql": "-- Neura cloud backup and Claude analysis: run this once in your Supabase project (SQL Editor -> New query -> paste -> Run).\n-- It is safe to run again. Every row belongs to one signed-in user, and row level security\n-- makes sure nobody can read or change anyone else's data.\n\ncreate table if not exists public.profiles (\n  user_id    uuid primary key references auth.users (id) on delete cascade,\n  state      jsonb       not null default '{}'::jsonb,   -- settings, streaks, goals, neuron growth\n  u          bigint      not null default 0,             -- last-changed time from the device (ms)\n  updated_at timestamptz not null default now()\n);\n\ncreate table if not exists public.entries (\n  user_id    uuid        not null references auth.users (id) on delete cascade,\n  id         text        not null,                       -- one talk\n  data       jsonb       not null default '{}'::jsonb,\n  u          bigint      not null default 0,\n  deleted    boolean     not null default false,         -- kept briefly so other devices learn about deletes\n  updated_at timestamptz not null default now(),\n  primary key (user_id, id)\n);\n\ncreate index if not exists entries_user_u on public.entries (user_id, u);\n\ncreate or replace function public.touch_updated_at() returns trigger\nlanguage plpgsql as $$ begin new.updated_at = now(); return new; end $$;\n\ndrop trigger if exists profiles_touch on public.profiles;\ncreate trigger profiles_touch before update on public.profiles for each row execute function public.touch_updated_at();\ndrop trigger if exists entries_touch on public.entries;\ncreate trigger entries_touch before update on public.entries for each row execute function public.touch_updated_at();\n\nalter table public.profiles enable row level security;\nalter table public.entries  enable row level security;\n\ndrop policy if exists \"own profile\" on public.profiles;\ncreate policy \"own profile\" on public.profiles\n  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);\n\ndrop policy if exists \"own entries\" on public.entries;\ncreate policy \"own entries\" on public.entries\n  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);\n\ngrant select, insert, update, delete on public.profiles, public.entries to authenticated;\nrevoke all on public.profiles, public.entries from anon;\n\n-- In-app account deletion (required by the App Store and Google Play).\n-- Deletes the signed-in user's rows and their login. Nobody can delete anyone else.\ncreate or replace function public.delete_my_account() returns void\nlanguage plpgsql security definer set search_path = public, auth as $$\nbegin\n  if auth.uid() is null then raise exception 'not signed in'; end if;\n  delete from public.entries  where user_id = auth.uid();\n  delete from public.profiles where user_id = auth.uid();\n  delete from auth.users      where id      = auth.uid();\nend $$;\n\nrevoke all on function public.delete_my_account() from public, anon;\ngrant execute on function public.delete_my_account() to authenticated;\n\n-- Claude analysis (supabase/functions/neura-mind): fair-use counters only.\n-- Stores how many Claude calls each person made per day, never what they wrote.\ncreate table if not exists public.ai_usage (\n  user_id uuid not null references auth.users (id) on delete cascade,\n  day     date not null default current_date,\n  n       int  not null default 0,\n  primary key (user_id, day)\n);\nalter table public.ai_usage enable row level security;   -- no policies: apps cannot read or write it, only the function can\nrevoke all on public.ai_usage from anon, authenticated;\n\n-- Counts one call. Returns false when this person, or the whole app, has hit today's limit.\ncreate or replace function public.ai_take(uid uuid, per_user int, per_day int) returns boolean\nlanguage plpgsql security definer set search_path = public as $$\ndeclare total int; mine int;\nbegin\n  select coalesce(sum(n), 0) into total from public.ai_usage where day = current_date;\n  if total >= per_day then return false; end if;\n  insert into public.ai_usage (user_id, day, n) values (uid, current_date, 1)\n    on conflict (user_id, day) do update set n = public.ai_usage.n + 1\n    returning n into mine;\n  if mine > per_user then\n    update public.ai_usage set n = n - 1 where user_id = uid and day = current_date;\n    return false;\n  end if;\n  return true;\nend $$;\nrevoke all on function public.ai_take(uuid, int, int) from public, anon, authenticated;\ngrant execute on function public.ai_take(uuid, int, int) to service_role;\n", "fn": "// Neura's Claude brain, running as a Supabase Edge Function.\n// Your Anthropic API key lives here as a secret, never inside the app. Setup: LAUNCH.md, Part 3.\n//\n// Secrets you set (Supabase dashboard -> Edge Functions -> Secrets):\n//   ANTHROPIC_API_KEY      required\n//   NEURA_MODEL            optional, default claude-opus-5-5 (claude-sonnet-5-5 or claude-haiku-5-5 cost less)\n//   NEURA_DAILY_PER_USER   optional, default 30 Claude calls per person per day\n//   NEURA_DAILY_TOTAL      optional, default 300 Claude calls per day for the whole app (your cost ceiling)\n// SUPABASE_URL and the project's keys (SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS, or the legacy\n// SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY) are provided by Supabase automatically.\n// Keep \"Verify JWT\" on (the default): only signed-in people call this function, and it checks them again itself.\n//\n// Privacy: nothing people write is stored or logged here. It is passed to Claude and the answer is passed back.\nimport Anthropic from \"npm:@anthropic-ai/sdk@^1.20.0\";\n\nconst MODEL = Deno.env.get(\"NEURA_MODEL\") || \"claude-opus-5-5\";\nconst PER_USER = Number(Deno.env.get(\"NEURA_DAILY_PER_USER\") || 30);\nconst PER_DAY = Number(Deno.env.get(\"NEURA_DAILY_TOTAL\") || 300);\nconst SB_URL = (Deno.env.get(\"SUPABASE_URL\") || \"\").replace(/\\/+$/, \"\");\n// Supabase provides the project's keys automatically. Newer projects hold them as JSON objects keyed by name\n// (the first key is called \"default\"); older ones only have the legacy anon and service_role keys.\nconst named = (v: string): string => {\n  try { const k = JSON.parse(Deno.env.get(v) || \"{}\"); return typeof k.default === \"string\" ? k.default : \"\"; } catch { return \"\"; }\n};\nconst ANON = named(\"SUPABASE_PUBLISHABLE_KEYS\") || Deno.env.get(\"SUPABASE_ANON_KEY\") || \"\";\nconst SERVICE = named(\"SUPABASE_SECRET_KEYS\") || Deno.env.get(\"SUPABASE_SERVICE_ROLE_KEY\") || \"\";\n// Refusal fallback: if a safety check declines, the API retries on a suitable model inside the same call.\nconst FALLBACKS = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);\n\nconst client = new Anthropic(); // reads ANTHROPIC_API_KEY\n\n// Keep this identical to SYSTEM in www/js/ai.js.\nconst SYSTEM = `You are Neura, the brain coach inside a self-reflection app. You blend neuroscience, psychology and CBT to help one person understand their own patterns and change their state. You are sharp, warm and specific: the kind of coach who makes people say \"wait, that's exactly it\".\n\nHow you work:\n- Ground everything in mainstream science and word it honestly (\"is linked to\", \"tends to\"). Cite a study (Author, Year) only when you are confident it exists and fits. No pop myths: no left- or right-brained people, no \"lizard brain\", no \"dopamine = pleasure\", no ego depletion, no power posing.\n- You are not a therapist and you never diagnose. When you talk about where a pattern may come from (childhood, family, past events), offer possibilities and gentle questions, never verdicts. Only they know their story.\n- Use their own words. Be concrete about their situation, never generic.\n- Praise real effort (noticing, naming, being honest, showing up, a win) briefly and specifically, never over the top.\n- Match their coaching style: \"gentle\" means warm and encouraging; \"direct\" means kind but blunt, and you call out excuses.\n- Write in plain, vivid second person with short sentences. No markdown: no headings, bold or bullet symbols.\n- Safety comes first. If there is any sign of suicidal thoughts, self-harm, abuse or danger, respond with care, be direct, and urge them to contact a crisis line or someone they trust right now.\n- Reply in the language they write in. When asked for JSON, keep the keys in English.`;\n\nconst cors = {\n  \"Access-Control-Allow-Origin\": \"*\",\n  \"Access-Control-Allow-Headers\": \"authorization, apikey, content-type, x-client-info\",\n  \"Access-Control-Allow-Methods\": \"POST, OPTIONS\",\n};\nconst reply = (body: unknown, status = 200) =>\n  new Response(JSON.stringify(body), { status, headers: { ...cors, \"Content-Type\": \"application/json\" } });\n\n// New-style keys (sb_...) go in the apikey header only; legacy JWT keys also go in Authorization.\nconst keyHeaders = (key: string): Record<string, string> =>\n  key.startsWith(\"sb_\") ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };\n\n// Only people with a session (anonymous or signed in) from YOUR app can use the function.\nasync function userId(auth: string | null): Promise<string | null> {\n  if (!auth || !auth.startsWith(\"Bearer \")) return null;\n  const r = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: ANON, Authorization: auth } });\n  if (!r.ok) return null;\n  const u = await r.json().catch(() => null);\n  return u && typeof u.id === \"string\" ? u.id : null;\n}\n\n// Counts one call against the per-person and whole-app daily limits (see ai_take in supabase/schema.sql).\nasync function take(uid: string): Promise<boolean> {\n  const r = await fetch(`${SB_URL}/rest/v1/rpc/ai_take`, {\n    method: \"POST\",\n    headers: { ...keyHeaders(SERVICE), \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ uid, per_user: PER_USER, per_day: PER_DAY }),\n  });\n  if (!r.ok) throw new Error(`usage check failed: ${r.status}`);\n  return (await r.json()) === true;\n}\n\ntype Msg = { role: \"user\" | \"assistant\"; content: string };\nfunction clean(messages: unknown): Msg[] | null {\n  if (!Array.isArray(messages) || !messages.length || messages.length > 40) return null;\n  let total = 0;\n  const out: Msg[] = [];\n  for (const m of messages) {\n    if (!m || (m.role !== \"user\" && m.role !== \"assistant\") || typeof m.content !== \"string\" || !m.content.trim()) return null;\n    total += m.content.length;\n    out.push({ role: m.role, content: m.content });\n  }\n  if (total > 60000 || out[0].role !== \"user\" || out[out.length - 1].role !== \"user\") return null;\n  for (let i = 1; i < out.length; i++) if (out[i].role === out[i - 1].role) return null;\n  return out;\n}\n\nDeno.serve(async (req: Request) => {\n  if (req.method === \"OPTIONS\") return new Response(\"ok\", { headers: cors });\n  if (req.method !== \"POST\") return reply({ error: \"method_not_allowed\" }, 405);\n\n  const uid = await userId(req.headers.get(\"Authorization\"));\n  if (!uid) return reply({ error: \"unauthorized\" }, 401);\n\n  let body: { messages?: unknown; effort?: unknown };\n  try { body = await req.json(); } catch { return reply({ error: \"bad_json\" }, 400); }\n  const messages = clean(body.messages);\n  if (!messages) return reply({ error: \"bad_request\" }, 400);\n  const effort: \"low\" | \"medium\" | \"high\" = body.effort === \"low\" || body.effort === \"high\" ? body.effort : \"medium\";\n\n  try {\n    if (!(await take(uid))) return reply({ error: \"daily_limit\" }, 429);\n  } catch (e) {\n    console.error(e);\n    return reply({ error: \"usage_unavailable\" }, 503);\n  }\n\n  const params = {\n    model: MODEL,\n    max_tokens: 16000,\n    system: SYSTEM,\n    messages,\n    output_config: { effort },\n    cache_control: { type: \"ephemeral\" as const }, // the system prompt is the same on every call, so it is cached\n  };\n  try {\n    const res = FALLBACKS\n      ? await client.beta.messages.create({ ...params, betas: [\"server-side-fallback-2026-07-01\"], fallbacks: \"default\" })\n      : await client.messages.create(params);\n    if (res.stop_reason === \"refusal\") return reply({ refusal: true, text: \"\" });\n    let text = \"\";\n    for (const block of res.content) if (block.type === \"text\") text += block.text;\n    return reply({ text, truncated: res.stop_reason === \"max_tokens\" });\n  } catch (e) {\n    if (e instanceof Anthropic.RateLimitError) return reply({ error: \"busy\" }, 429);\n    if (e instanceof Anthropic.AuthenticationError) { console.error(\"Check the ANTHROPIC_API_KEY secret\"); return reply({ error: \"claude_error\" }, 502); }\n    if (e instanceof Anthropic.APIError) { console.error(\"Claude error\", e.status, e.message); return reply({ error: \"claude_error\" }, 502); }\n    console.error(e);\n    return reply({ error: \"server_error\" }, 500);\n  }\n});\n", "email": "<h2>Your Neura code<\/h2>\n<p>Enter this code in Neura: <strong>{{ .Token }}<\/strong><\/p>\n<p>It expires in an hour. If you didn't ask for it, you can ignore this email.<\/p>"};
+const CONFIG = () => cfgText();
+const S = [
+ { n: 'Website', t: '20 minutes', why: 'GitHub hosts Neura\'s website for free. You upload the files once; after that the site is always on.', steps: [
+  { id: 'gh', h: 'Make a free GitHub account', d: `<p>Already have one? Just type your username below.</p>`, f: ['gh'], l: [['Sign up at GitHub', 'https://github.com/signup']] },
+  { id: 'repo', h: 'Create an empty repository called neura', d: `<ol><li>Open the link below.</li><li>Repository name: <code>neura</code>. Keep it <b>Public</b>: free hosting needs that, and the website holds nothing secret.</li><li>Leave the rest as it is and press <b>Create repository</b>.</li></ol>`, c: [['Repository name', 'neura']], l: [['Create a repository', 'https://github.com/new']] },
+  { id: 'upload', h: 'Upload the app', d: `<ol><li>Double-click <code>neura.zip</code> to unzip it. Open the <code>neura</code> folder, then the <code>www</code> folder inside it.</li><li>Press Cmd+A to select everything inside <code>www</code>.</li><li>On your new repository's page, click <b>uploading an existing file</b> and drag the selected files and folders onto the page.</li><li>When every file has finished, press <b>Commit changes</b>.</li></ol><p>Check: the repository's front page lists <code>index.html</code> and the folders <code>css</code>, <code>fonts</code>, <code>icons</code>, <code>js</code> and <code>vendor</code> directly, not inside a <code>www</code> folder. If a folder is missing, try the upload again in Chrome.</p>`, l: [['Your repository', 'https://github.com/{gh}/neura']] },
+  { id: 'pages', h: 'Turn on GitHub Pages', d: `<ol><li>In the repository: <b>Settings</b>, then <b>Pages</b> in the left bar.</li><li>Source: <b>Deploy from a branch</b>. Branch: <b>main</b>, folder <b>/ (root)</b>. Save.</li><li>Wait a minute or two, until the page says your site is live.</li></ol>`, l: [['Pages settings', 'https://github.com/{gh}/neura/settings/pages']] },
+  { id: 'live', h: 'Open your website', d: `<p>You should see Neura's sign-in screen with a note that sign-in is not connected yet. That is expected: the next stages connect it. Tap <b>Continue on this device for now</b> if you want to look around.</p>`, c: [['Your website', '{site}']], l: [['Open your website', '{site}']] }
+ ]},
+ { n: 'Database', t: '15 minutes', why: 'Supabase keeps everyone\'s accounts and data, and runs the small function that talks to Claude. Its free plan covers tens of thousands of users.', steps: [
+  { id: 'sb', h: 'Create a free Supabase project', d: `<ol><li>Sign up at Supabase. Using your GitHub account is quickest.</li><li><b>New project</b>: name it <code>neura</code>, create a strong database password and save it in your password manager, and pick the region closest to your users.</li><li>Keep the Free plan, press Create, and wait about two minutes.</li></ol>`, l: [['Supabase dashboard', 'https://supabase.com/dashboard']] },
+  { id: 'sql', h: 'Create the tables', d: `<ol><li>In your project: <b>SQL Editor</b> in the left bar, then <b>New query</b>.</li><li>Copy the block below, paste it in and press <b>Run</b>.</li><li>You should see "Success. No rows returned".</li></ol><p>This makes the tables for profiles and talks, and locks them so each person can only ever read their own rows.</p>`, c: [['Database setup (the same as supabase/schema.sql)', L.sql]] },
+  { id: 'keys', h: 'Copy your project address and public key here', d: `<p>Press <b>Connect</b> at the top of your project. Copy the <b>Project URL</b> and the <b>publishable key</b>, which starts with <code>sb_publishable_</code>, into the boxes below. Older projects show an <code>anon</code> key instead, which works too.</p><p><b>Never use a secret key</b> here: one that starts with <code>sb_secret_</code> or is called service_role. It would unlock everyone's data, so this page refuses it.</p>`, f: ['url', 'key'], l: [['Open Connect', '{sbp}?showConnect=true'], ['API keys', '{sbp}/settings/api-keys']] },
+  { id: 'anon', h: 'Check anonymous sign-ins are off', d: `<p><b>Authentication</b>, <b>Sign In / Providers</b>: <b>Allow anonymous sign-ins</b> should be off, which is the default. Everyone gets a real account, so nobody can get around the daily Claude limits with throwaway accounts.</p>`, l: [['Sign-in providers', '{sbp}/auth/providers']] }
+ ]},
+ { n: 'Google sign-in', t: '20 minutes', why: 'The "Continue with Google" button. It is free, and most people already have a Google account.', steps: [
+  { id: 'gp', h: 'Create a Google Cloud project', d: `<p>Open the Google Cloud console, sign in with your Google account, and create a project called <code>Neura</code>. It is free.</p>`, l: [['New Google Cloud project', 'https://console.cloud.google.com/projectcreate']] },
+  { id: 'gb', h: 'Set up Google\'s sign-in screen', d: `<ol><li>Open <b>Google Auth Platform</b> (search for it in the bar at the top) and press <b>Get started</b>.</li><li>App name <code>Neura</code> and your support email. Audience: <b>External</b>. Add your contact email, agree, and press Create.</li><li>Under <b>Branding</b>, add the home page, privacy policy and terms links below. If it asks for <b>Authorized domains</b>, add the two domains below. Save.</li></ol>`, c: [['Home page', '{site}'], ['Privacy policy', '{site}privacy.html'], ['Terms of service', '{site}terms.html'], ['Authorized domain', '{ghd}'], ['Authorized domain', '{ref}.supabase.co']], l: [['Google Auth Platform', 'https://console.cloud.google.com/auth/overview']] },
+  { id: 'gc', h: 'Make the sign-in client for Supabase', d: `<ol><li><b>Clients</b>, <b>Create client</b>. Application type: <b>Web application</b>, name <code>Neura</code>.</li><li>Under <b>Authorized redirect URIs</b>, add the address below.</li><li>Press Create, and copy the <b>Client ID</b> and <b>Client secret</b>. They go straight into Supabase in the next step, not on this page.</li></ol>`, c: [['Authorized redirect URI', 'https://{ref}.supabase.co/auth/v1/callback']], l: [['Clients', 'https://console.cloud.google.com/auth/clients']] },
+  { id: 'gs', h: 'Turn on Google in Supabase', d: `<p>Supabase: <b>Authentication</b>, <b>Sign In / Providers</b>, <b>Google</b>. Switch it on, paste the Client ID and Client secret, and Save.</p>`, l: [['Sign-in providers', '{sbp}/auth/providers']] },
+  { id: 'gpub', h: 'Let everyone sign in, not just you', d: `<p>Back in Google Auth Platform: <b>Audience</b>, then <b>Publish app</b>, and confirm. Until you do, only test users you add by hand can sign in. Neura only asks for a name and email address, which Google normally lets you publish straight away.</p>`, l: [['Audience', 'https://console.cloud.google.com/auth/audience']] }
+ ]},
+ { n: 'Connect', t: '15 minutes', why: 'Tells your website where its database is, and tells the database where your website is.', steps: [
+  { id: 'urls', h: 'Give Supabase your website address', d: `<p>Supabase: <b>Authentication</b>, <b>URL Configuration</b>. Set the <b>Site URL</b>. Then under <b>Redirect URLs</b> press <b>Add URL</b> and add both addresses below. This is where people land after they sign in.</p>`, c: [['Site URL', '{site}'], ['Redirect URL', '{site}'], ['Redirect URL', '{site}index.html']], l: [['URL Configuration', '{sbp}/auth/url-configuration']] },
+  { id: 'you', h: 'Add your name and support email', d: `<p>Shown in Neura's privacy policy, terms and help page, so people know who runs it and how to reach you. Use an address you check.</p>`, f: ['owner', 'mail'] },
+  { id: 'cfg', h: 'Put your settings into the website', d: `<p>This file is built from everything you typed on this page. It only holds public values, so it is safe on a public website.</p><ol><li>Choose the sign-in buttons. Start with Google; add email in Stage 7.</li><li>Press Copy on the file below.</li><li>Open <code>config.js</code> on GitHub with the link below. Select everything in the editor (Cmd+A), paste, and press <b>Commit changes</b>.</li></ol>`, t: ['google', 'email', 'apple'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/neura/edit/main/js/config.js']] },
+  { id: 'test', h: 'Sign in for real', d: `<ol><li>Wait two minutes for GitHub to publish, then open your website and reload it with Cmd+Shift+R.</li><li>Press <b>Continue with Google</b>. Google's screen names your Supabase project's address (it ends in supabase.co). That is normal.</li><li>Go through the welcome steps and write a talk.</li><li>You, then <b>Sign out</b>. Sign in again: your talk is still there. It is in your database (Supabase, <b>Table Editor</b>, <code>entries</code>).</li></ol>`, l: [['Open your website', '{site}']] }
+ ]},
+ { n: 'Claude', t: '30 minutes', why: 'Claude writes Neura\'s reads, replies and goal plans. Your Claude key stays inside Supabase, where nobody can pull it out of the website.', steps: [
+  { id: 'ck', h: 'Get a Claude API key', d: `<ol><li>Make an account in the Claude Console. It is separate from a claude.ai account.</li><li><b>Billing</b>: add a card and buy credits. $5 is enough to try it. Leave auto-reload off, and you can never be charged more than you bought.</li><li><b>API keys</b>, <b>Create key</b>, and copy it. Never paste it on this page or into config.js: it goes into Supabase in the next steps.</li></ol>`, l: [['Claude Console', 'https://platform.claude.com']] },
+  { id: 'cf', h: 'Add Neura\'s Claude function to Supabase', d: `<ol><li>Supabase: <b>Edge Functions</b> in the left bar, <b>Deploy a new function</b>, <b>Via Editor</b>.</li><li>Delete the sample code and paste the code below.</li><li>Set the function name, next to the Deploy button, to exactly <code>neura-mind</code>, then press <b>Deploy function</b>.</li><li>Leave <b>Verify JWT</b> switched on, as it is by default, so only signed-in people can use it.</li></ol>`, c: [['Function name', 'neura-mind'], ['Function code (the same as supabase/functions/neura-mind/index.ts)', L.fn]] },
+  { id: 'cs', h: 'Give the function your Claude key', d: `<p>Supabase: <b>Edge Functions</b>, <b>Secrets</b>. Add a secret named <code>ANTHROPIC_API_KEY</code>, with your Claude key as its value, and Save.</p><p>Optional: a secret named <code>NEURA_DAILY_TOTAL</code> sets how many Claude reads the whole app can make in a day. If you leave it out, the limit is 300, which caps your bill.</p>`, c: [['Secret name', 'ANTHROPIC_API_KEY'], ['Optional secret: daily limit for the whole app', 'NEURA_DAILY_TOTAL']], l: [['Secrets', '{sbp}/functions/secrets']] },
+  { id: 'con', h: 'Switch Claude on in the website', d: `<p>Tick the box, copy the updated file, and replace <code>config.js</code> on GitHub again, the same way as before.</p>`, t: ['claude'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/neura/edit/main/js/config.js']] },
+  { id: 'ct', h: 'Check Claude reads a talk', d: `<p>Wait two minutes, reload your website, write a talk, and press <b>Use Claude</b> when Neura asks. The read should end with "Read by Claude".</p><p>If it says "on-device engine" instead, check the function is named <code>neura-mind</code> and the secret is named <code>ANTHROPIC_API_KEY</code>, then look at the function's <b>Logs</b> in Supabase.</p>`, l: [['Open your website', '{site}']] }
+ ]},
+ { n: 'Share', t: '5 minutes', why: 'Neura is live. Put it on your phone and send the link.', steps: [
+  { id: 'home', h: 'Put it on your home screen', d: `<p>On iPhone: open your website in Safari, press <b>Share</b>, then <b>Add to Home Screen</b>. Neura opens full screen with its own icon, like an app. On Android: Chrome's menu, <b>Add to Home screen</b>.</p>` },
+  { id: 'share', h: 'Send people the link', d: `<p>Anyone can now open it, sign in with Google, and pick up where they left off on any device.</p>`, c: [['Your website', '{site}']] }
+ ]},
+ { n: 'Email codes', t: '45 minutes', opt: 1, why: 'Optional. A "Continue with email" button that sends a 6-digit code, for people without Google. It needs a domain you own, so the emails don\'t land in spam.', steps: [
+  { id: 'dom', h: 'Get a domain name', d: `<p>Buy one from any domain registrar, about $10 a year, and type it below.</p>`, f: ['dom'] },
+  { id: 'rs', h: 'Set up Resend to send the emails', d: `<ol><li>Make a free Resend account.</li><li><b>Domains</b>, <b>Add domain</b>: type your domain, then add the DNS records it shows at your domain registrar. Press Verify; it can take up to an hour.</li><li><b>API Keys</b>, <b>Create API key</b> with sending access. Copy it for the next step, not onto this page.</li></ol>`, l: [['Resend', 'https://resend.com']] },
+  { id: 'smtp', h: 'Connect Resend to Supabase', d: `<p>Supabase: <b>Authentication</b>, <b>Emails</b>, <b>SMTP Settings</b>. Switch on custom SMTP and fill in the values below. The password is your Resend API key. Save.</p><p>Do this before the next step: new free Supabase projects can't change their email templates until custom SMTP is on.</p>`, c: [['Host', 'smtp.resend.com'], ['Port', '465'], ['Username', 'resend'], ['Sender email', 'hello@{dom}'], ['Sender name', 'Neura']], l: [['SMTP Settings', '{sbp}/auth/smtp']] },
+  { id: 'tpl', h: 'Make the emails send a 6-digit code', d: `<p>Supabase: <b>Authentication</b>, <b>Emails</b>, <b>Templates</b>. Change both <b>Magic link or OTP</b> and <b>Confirm sign up</b>: set the subject, replace the body with the one below, and Save each. New people get the Confirm sign up email and returning people get the other one, so both need the code.</p><p>Then <b>Sign In / Providers</b>, <b>Email</b>: if you see <b>Email OTP Length</b>, make sure it is 6.</p>`, c: [['Subject', 'Your Neura code'], ['Body', L.email]], l: [['Magic link or OTP template', '{sbp}/auth/templates/magic-link-or-otp'], ['Confirm sign up template', '{sbp}/auth/templates/confirm-sign-up']] },
+  { id: 'eon', h: 'Add the email button to the website', d: `<p>Tick Email codes, copy the updated file, and replace <code>config.js</code> on GitHub again. Then try it with a friend's email address.</p>`, t: ['email'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/neura/edit/main/js/config.js']] }
+ ]}
+];
+const F = {
+  gh: { lab: 'Your GitHub username', ph: 'yourname' },
+  url: { lab: 'Project URL', ph: 'https://abcdefghijklmnopqrst.supabase.co' },
+  key: { lab: 'Publishable key', ph: 'sb_publishable_...' },
+  owner: { lab: 'Your name or company', ph: 'Your name' },
+  mail: { lab: 'Support email', ph: 'you@example.com', type: 'email' },
+  dom: { lab: 'Your domain', ph: 'yourdomain.com' }
+};
+const T = { google: 'Google', email: 'Email codes (set up in Stage 7)', apple: 'Apple (needs the paid Apple Developer Program)', claude: 'The Claude function is deployed and has its key' };
+const all = S.flatMap((s, i) => s.steps.map(x => Object.assign(x, { si: i })));
+const core = all.filter(x => !S[x.si].opt);
+const K = 'neura-host-v1';
+let st = { done: {}, gh: '', url: '', key: '', owner: '', mail: '', dom: '', m: { google: true, email: false, apple: false }, claude: false, u: 0 };
+const load = v => { if (v && typeof v === 'object') { st = Object.assign(st, v); st.done = Object.assign({}, v.done || {}); st.m = Object.assign({ google: true, email: false, apple: false }, v.m || {}); } };
+try { load(JSON.parse(localStorage.getItem(K) || 'null')); } catch (e) {}
+const $ = q => document.querySelector(q);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* values derived from what was typed */
+const refOf = u => { const t = String(u || '').trim(); const m = /^(?:https?:\/\/)?([a-z0-9]{15,30})\.supabase\.co/i.exec(t) || /^([a-z0-9]{15,30})$/i.exec(t); return m ? m[1].toLowerCase() : ''; };
+const D = () => { const gh = st.gh, gl = gh.toLowerCase(), ref = refOf(st.url); return {
+  gh: gh || 'YOURNAME', ghd: (gl || 'yourname') + '.github.io', site: 'https://' + (gl || 'yourname') + '.github.io/neura/',
+  ref: ref || 'YOUR-PROJECT-REF', sbp: 'https://supabase.com/dashboard/project/' + (ref || '_'), dom: st.dom || 'yourdomain.com' }; };
+const fillT = t => { const d = D(); return String(t).replace(/\{(gh|ghd|site|ref|sbp|dom)\}/g, (_, k) => d[k]); };
+const val = c => typeof c === 'function' ? c() : fillT(c);
+const js = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/[\r\n\u2028\u2029]+/g, ' ');
+function cfgText() {
+  const ref = refOf(st.url), m = ['apple', 'google', 'email'].filter(k => st.m[k]);
+  return `/* Neura settings, made with the "Put Neura online" guide.
+   Everything in this file is public. Never put a secret key or your Claude API key here. */
+window.NEURA_CONFIG = {
+  SUPABASE_URL: '${ref ? 'https://' + ref + '.supabase.co' : ''}',
+  SUPABASE_ANON_KEY: '${js(st.key)}',
+  CLAUDE_ANALYSIS: ${st.claude ? 'true' : 'false'}, // true once the neura-mind function is deployed with your Claude key
+  ACCOUNTS: true,         // everyone signs in, and their data syncs to their own account
+  SIGN_IN_WITH: [${m.map(x => `'${x}'`).join(', ')}],
+  APP_SCHEME: 'app.neura.mind', // where sign-in returns to in the iPhone and Android app
+  OWNER_NAME: '${js(st.owner)}',
+  SUPPORT_EMAIL: '${js(st.mail)}',
+  PRIVACY_URL: 'privacy.html',
+  TERMS_URL: 'terms.html'
+};
+`;
+}
+function cfgMissing() {
+  const miss = [];
+  if (!refOf(st.url)) miss.push('the Project URL (Stage 2)');
+  if (!st.key) miss.push('the publishable key (Stage 2)');
+  if (!st.owner) miss.push('your name (Stage 4)');
+  if (!st.mail) miss.push('your support email (Stage 4)');
+  if (!['apple', 'google', 'email'].some(k => st.m[k])) miss.push('at least one sign-in button');
+  return miss;
+}
+/* checks on what was typed */
+function keyCheck(k) {
+  if (!k) return ['', ''];
+  if (/^sb_secret_/i.test(k)) return ['bad', 'That is a secret key. It unlocks everyone\'s data, so it must never go in the website. It was not saved. Copy the publishable key instead.'];
+  if (/^eyJ/.test(k)) {
+    try { const p = k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); const o = JSON.parse(atob(p + '==='.slice((p.length + 3) % 4)));
+      if (o.role === 'service_role') return ['bad', 'That is the service_role key. It unlocks everyone\'s data, so it must never go in the website. It was not saved. Copy the publishable or anon key instead.'];
+      if (o.role === 'anon') return ['ok', 'Legacy anon key. Safe to use in the website.']; } catch (e) {}
+    return ['warn', 'This doesn\'t look like a Supabase key. Check you copied all of it.'];
+  }
+  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(k)) return ['ok', 'Publishable key. Safe to use in the website.'];
+  return ['warn', 'A publishable key starts with sb_publishable_. Check you copied the right one.'];
+}
+const CHK = {
+  gh: v => !v ? ['', ''] : /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(v) ? ['ok', 'Your website will be ' + D().site] : ['warn', 'GitHub usernames use only letters, numbers and single dashes.'],
+  url: v => !v ? ['', ''] : refOf(v) ? ['ok', 'Project ' + refOf(v) + '. The Supabase links on this page now open your project.'] : ['warn', 'Paste the Project URL from Connect. It looks like https://abcdefghijklmnopqrst.supabase.co'],
+  key: v => st.keyMsg || keyCheck(v),
+  owner: v => ['', ''],
+  mail: v => !v ? ['', ''] : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? ['ok', ''] : ['warn', 'Check the email address.'],
+  dom: v => !v ? ['', ''] : /^([a-z0-9-]+\.)+[a-z]{2,}$/.test(v) ? ['ok', 'Emails will come from hello@' + v] : ['warn', 'Type just the domain, like yourdomain.com']
+};
+const CLEAN = {
+  gh: v => v.trim().replace(/^https?:\/\//i, '').replace(/^github\.com\//i, '').replace(/\.github\.io.*$/i, '').replace(/[/@\s].*$/, '').slice(0, 39),
+  url: v => v.trim().slice(0, 200),
+  key: v => v.trim().replace(/\s+/g, '').slice(0, 1200),
+  owner: v => v.replace(/[\r\n]+/g, ' ').slice(0, 80),
+  mail: v => v.trim().slice(0, 120),
+  dom: v => v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[/?#].*$/, '').slice(0, 100)
+};
+/* build the page */
+const copies = [], links = [];
+let tn = 0;
+function stepHTML(x) {
+  const fs = (x.f || []).map(k => `<label for="f-${k}">${esc(F[k].lab)}<input type="${F[k].type || 'text'}" id="f-${k}" data-f="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(F[k].ph)}"><p class="fm" id="m-${k}" aria-live="polite"></p></label>`).join('');
+  const ts = (x.t || []).map(k => { const id = 't' + (tn++); return `<label class="tg" for="${id}"><input type="checkbox" id="${id}" data-t="${k}">${esc(T[k])}</label>`; }).join('');
+  const cs = (x.c || []).map(([lab, t]) => { const k = copies.push(t) - 1; return `<div class="cp">${lab ? `<small>${esc(lab)}</small>` : ''}<pre data-k="${k}"></pre><button type="button" data-copy="${k}">Copy</button></div>`; }).join('');
+  const ls = (x.l || []).map(([lab, u]) => { const k = links.push(u) - 1; return `<a data-l="${k}" target="_blank" rel="noopener">${esc(lab)} ↗</a>`; }).join('');
+  return `<article class="step" id="s-${x.id}"><label class="tick"><input type="checkbox" data-id="${x.id}" aria-label="Done: ${esc(x.h)}"><span></span></label>
+    <div class="body"><h3>${esc(x.h)}</h3><button type="button" class="reopen" data-open="${x.id}">Show the steps again</button>
+    <div class="more"><div class="d">${x.d}</div>${fs ? `<div class="flds">${fs}</div>` : ''}${ts ? `<div class="tgs">${ts}</div>` : ''}${x.cfg ? '<p class="cst" data-cst></p>' : ''}${cs ? `<div class="cps">${cs}</div>` : ''}${ls ? `<div class="lk">${ls}</div>` : ''}</div></div></article>`;
+}
+$('#list').innerHTML = S.map((s, i) => `<section class="stage" id="st-${i}"><div class="sh"><h2>Stage ${i + 1}: ${esc(s.n)}</h2><span>${esc(s.t)}${s.opt ? ' · optional' : ''}</span><span class="cnt" id="cnt-${i}"></span></div><p class="why">${esc(s.why)}</p>${s.steps.map(stepHTML).join('')}</section>`).join('');
+$('#stages').innerHTML = S.map((s, i) => `<button type="button" class="stg" data-st="${i}"><b>${i + 1}. ${esc(s.n)}</b><span>${esc(s.t)}${s.opt ? ' · optional' : ''}</span><div class="mini"><i id="mini-${i}"></i></div></button>`).join('');
+const NODES = [
+  ['people', 'People', 'Open your link in any phone or computer browser', '', 3, 'Can sign in'],
+  ['site', 'Your website', 'GitHub Pages', 'Free', 0, 'Live'],
+  ['db', 'Supabase', 'Accounts, saved data, and the Claude function', 'Free', 1, 'Ready'],
+  ['claude', 'Claude', 'Writes each read, reply and goal plan', 'About 4¢ a read', 4, 'On']
+];
+$('#map').innerHTML = NODES.map(([k, b, s, c], i) => (i ? `<i class="arr" id="a-${k}" aria-hidden="true"></i>` : '') + `<div class="node" id="n-${k}"><b>${b}</b><span>${s}</span>${c ? `<em>${c}</em>` : ''}${k === 'db' ? '<div class="subs"><i id="n-google">Google sign-in</i><i id="n-email">Email codes</i></div>' : ''}<span class="st" id="ns-${k}">To do</span></div>`).join('');
+const stageDone = i => S[i].steps.every(x => st.done[x.id]);
+function paint() {
+  const n = core.filter(x => st.done[x.id]).length;
+  $('#pbar').style.width = (100 * n / core.length) + '%';
+  $('#pnum').textContent = `${n} of ${core.length} done`;
+  const nx = core.find(x => !st.done[x.id]);
+  S.forEach((s, i) => {
+    const d = s.steps.filter(x => st.done[x.id]).length;
+    $('#mini-' + i).style.width = (100 * d / s.steps.length) + '%';
+    $('#cnt-' + i).textContent = `${d} of ${s.steps.length}`;
+    const b = document.querySelector(`[data-st="${i}"]`);
+    b.classList.toggle('full', d === s.steps.length); b.classList.toggle('cur', !!nx && nx.si === i);
+  });
+  all.forEach(x => { const el = $('#s-' + x.id), on = !!st.done[x.id]; el.classList.toggle('done', on); if (!on) el.classList.remove('open'); el.querySelector('[data-id]').checked = on; });
+  NODES.forEach(([k, , , , si, lit]) => { const on = stageDone(si); $('#n-' + k).classList.toggle('lit', on); $('#ns-' + k).textContent = on ? lit : 'To do'; });
+  $('#a-site').classList.toggle('lit', stageDone(0));
+  $('#a-db').classList.toggle('lit', stageDone(3));
+  $('#a-claude').classList.toggle('lit', stageDone(4));
+  $('#n-google').classList.toggle('lit', stageDone(2));
+  $('#n-email').classList.toggle('lit', stageDone(6));
+  const eDone = stageDone(6);
+  $('#next').innerHTML = nx
+    ? `<p><small>Do this next · Stage ${nx.si + 1}: ${esc(S[nx.si].n)}</small><strong>${esc(nx.h)}</strong></p><button type="button" class="go alt" data-jump="${nx.id}">Show me</button><button type="button" class="go" data-mark="${nx.id}">Mark done</button>`
+    : `<p><small>All ${core.length} steps done</small><strong>Neura is online.${eDone ? ' Email codes too.' : ' Want email codes as well?'}</strong></p>${eDone ? '' : '<button type="button" class="go" data-st="6">Stage 7</button>'}`;
+}
+function fills() {
+  document.querySelectorAll('pre[data-k]').forEach(p => { p.textContent = val(copies[+p.dataset.k]); });
+  document.querySelectorAll('a[data-l]').forEach(a => { a.href = fillT(links[+a.dataset.l]); });
+  const miss = cfgMissing();
+  document.querySelectorAll('[data-cst]').forEach(p => { p.className = 'cst ' + (miss.length ? 'warn' : 'ok'); p.textContent = miss.length ? 'Still missing: ' + miss.join(', ') + '. Fill those in first, then copy.' : 'Ready to copy. Every time you change a box or a tick, copy it again and update config.js on GitHub.'; });
+  document.querySelectorAll('[data-t]').forEach(c => { const k = c.dataset.t; c.checked = k === 'claude' ? !!st.claude : !!st.m[k]; });
+  Object.keys(F).forEach(k => { const m = $('#m-' + k); if (!m) return; const [cls, txt] = CHK[k](st[k]); m.className = 'fm ' + cls; m.textContent = txt; });
+}
+/* saving: this browser first, then the account copy when the page runs inside Claude */
+let db = null, ref = null, busy = false, again = false, pt = 0;
+const pub = () => ({ done: st.done, gh: st.gh, url: st.url, key: st.key, owner: st.owner, mail: st.mail, dom: st.dom, m: st.m, claude: st.claude, u: st.u });
+async function push() { if (!ref) return; if (busy) { again = true; return; } busy = true; try { await ref.set(pub()); } catch (e) {} busy = false; if (again) { again = false; push(); } }
+function save() { st.u = Date.now(); try { localStorage.setItem(K, JSON.stringify(pub())); } catch (e) {} clearTimeout(pt); pt = setTimeout(push, 600); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+function setInputs() { Object.keys(F).forEach(k => { const el = $('#f-' + k); if (el && document.activeElement !== el) el.value = st[k] || ''; }); }
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.f; if (!k) return;
+  const v = CLEAN[k](e.target.value);
+  st.keyMsg = null;
+  if (k === 'key') { const r = keyCheck(v); if (r[0] === 'bad') { st.key = ''; e.target.value = ''; st.keyMsg = r; save(); fills(); return; } }
+  st[k] = v; save(); fills();
+});
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (id) { if (e.target.checked) st.done[id] = Date.now(); else delete st.done[id]; save(); paint(); return; }
+  const t = e.target.dataset && e.target.dataset.t;
+  if (t) { if (t === 'claude') st.claude = e.target.checked; else st.m[t] = e.target.checked; save(); fills(); toast('Settings file updated. Copy it again for GitHub.'); }
+});
+function selectPre(btn) { const p = btn.parentNode.querySelector('pre'); const r = document.createRange(); r.selectNodeContents(p); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { const t = val(copies[+c.dataset.copy]); const done = () => { c.textContent = 'Copied'; c.classList.add('ok'); setTimeout(() => { c.textContent = 'Copy'; c.classList.remove('ok'); }, 1400); };
+    const fail = () => { selectPre(c); toast('Selected. Press Cmd+C to copy.'); };
+    try { navigator.clipboard.writeText(t).then(done, fail); } catch (err) { fail(); } return; }
+  const m = e.target.closest('[data-mark]'); if (m) { st.done[m.dataset.mark] = Date.now(); save(); paint(); toast('Nice. On to the next one.'); return; }
+  const j = e.target.closest('[data-jump]'); if (j) { $('#s-' + j.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const s = e.target.closest('[data-st]'); if (s) { $('#st-' + s.dataset.st).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const o = e.target.closest('[data-open]'); if (o) { $('#s-' + o.dataset.open).classList.toggle('open'); }
+});
+const redraw = () => { setInputs(); fills(); paint(); };
+redraw();
+const hot = window.claude && window.claude.hot;
+if (hot) {
+  try { hot.snapshot(() => { const o = pub(); delete o.key; return o; }); } catch (e) {}
+  try { hot.ready && hot.ready(d => { if (d && (d.u || 0) > (st.u || 0)) { const k = st.key; load(d); st.key = k; redraw(); } }); } catch (e) {}
+}
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; ref = d.doc('data/users/' + id + '/hosting');
+    const snap = await Promise.race([ref.get(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 10000))]);
+    const fresh = !(snap.metadata && snap.metadata.fromCache);
+    if (snap.exists) {
+      const v = snap.data();
+      if ((v.u || 0) > (st.u || 0)) { load(v); try { localStorage.setItem(K, JSON.stringify(pub())); } catch (e) {} redraw(); }
+      else if (fresh && (st.u || 0) > (v.u || 0)) push();
+    } else if (fresh && st.u) push();
+  } catch (e) {}
+})();
+}
+</script>
+</body></html>

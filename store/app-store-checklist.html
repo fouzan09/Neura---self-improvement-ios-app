@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Neura App Store checklist</title>
+<meta name="claude:search" content="A step-by-step launch checklist for putting the Neura brain coach app on the Apple App Store, from developer enrollment and Mac setup to sign-in, Claude, screenshots, review and release. Tick steps as you go, copy the exact values and commands, and see which stage you are in. Dark indigo page with mint progress, like a guided setup wizard or launch tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0b22;--panel:#16153b;--panel2:#1d1b4a;--line:rgba(200,190,255,.15);--ink:#f2efff;--mute:#aca7d6;--vio:#a596ff;--mint:#5ff2cf;--head:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--mint)}
+code,pre{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{overflow-x:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 26px;background:radial-gradient(70% 90% at 85% 0%,#2b2470 0%,transparent 70%),var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:500;margin:0}
+.brand svg{width:26px;height:26px}
+h1{font:600 clamp(34px,6vw,52px)/1.05 var(--head);margin:14px 0 10px}
+h1 em{font-style:italic;font-weight:500;color:var(--mint)}
+.lead{color:var(--mute);max-width:62ch;margin:0}
+.prog{display:flex;align-items:center;gap:14px;margin:22px 0 14px}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px;transition:width .4s}
+.prog b{font:600 18px var(--head);white-space:nowrap}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stg{all:unset;cursor:pointer;display:grid;gap:6px;padding:12px 13px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.stg:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.stg b{font-weight:600;font-size:14px;line-height:1.25}
+.stg span{font-size:13px;color:var(--mute)}
+.stg .mini{height:5px;border-radius:9px;background:var(--panel2);overflow:hidden}
+.stg .mini i{display:block;height:100%;background:var(--mint)}
+.stg.full{border-color:rgba(95,242,207,.45)}
+.stg.cur{background:var(--panel2);border-color:var(--vio)}
+.next{margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#e9e4ff;color:#14122e}
+.next p{margin:0;flex:1 1 260px}
+.next small{display:block;color:#4d4a72;font-size:13px}
+.next strong{font:600 20px/1.25 var(--head)}
+button.go{font:600 15px 'Inter',sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#14122e;color:#fff;cursor:pointer}
+button.go.alt{background:transparent;color:#14122e;border:1.5px solid #14122e}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.figs div{background:var(--bg);padding:16px 18px}
+.figs b{display:block;font:600 26px/1.1 var(--head);color:var(--mint)}
+.figs span{font-size:14px;color:var(--mute)}
+.fill{padding:20px 0;border-bottom:1px solid var(--line)}
+.fill h2{font:600 20px var(--head);margin:0 0 4px}
+.fill p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fields label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+input[type=text]{font:16px 'Inter',sans-serif;min-height:46px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input[type=text]:focus{outline:2px solid var(--mint);outline-offset:1px}
+section.stage{padding:30px 0 6px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.sh h2{font:600 clamp(24px,4vw,32px)/1.1 var(--head);margin:0}
+.sh span{color:var(--mute);font-size:14px}
+.sh .cnt{margin-left:auto;font-weight:600;color:var(--ink)}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
+.tick{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.tick input{position:absolute;opacity:0;width:1px;height:1px}
+.tick span{width:28px;height:28px;border-radius:9px;border:2px solid var(--vio);display:grid;place-items:center;transition:background .2s}
+.tick input:checked+span{background:var(--mint);border-color:var(--mint)}
+.tick input:checked+span::after{content:'';width:8px;height:14px;border:solid #06201a;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tick input:focus-visible+span{outline:2px solid var(--mint);outline-offset:3px}
+.step h3{font:600 18px/1.3 'Inter',sans-serif;margin:10px 0 4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:rgba(165,150,255,.18);color:var(--vio);margin-left:6px;vertical-align:2px}
+.d{color:#d9d5f5;font-size:15.5px}
+.d p{margin:6px 0}
+.d ol,.d ul{margin:6px 0;padding-left:20px}
+.d li{margin:3px 0}
+.d b{color:var(--ink)}
+.cps{display:grid;gap:8px;margin-top:10px}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding:9px 9px 9px 12px;border-radius:12px;background:#0b0a1f;border:1px solid var(--line)}
+.cp small{grid-column:1/-1;color:var(--mute);font-size:13px;margin-bottom:-4px}
+.cp pre{max-height:240px;overflow:auto;align-self:center}
+.cp button{font:600 14px 'Inter',sans-serif;min-height:40px;min-width:68px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.cp button.ok{background:var(--mint);color:#06201a;border-color:var(--mint)}
+.lk{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-weight:500;font-size:15px}
+.step.done{background:transparent}
+.step.done h3{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(172,167,214,.5)}
+.step.done .more{display:none}
+.step.done .body{opacity:.85}
+.step .body>.reopen{display:none}
+.step.done .body>.reopen{display:inline;all:unset;cursor:pointer;color:var(--vio);font-size:14px;font-weight:500;text-decoration:underline}
+.step.done.open .more{display:block}
+.after{margin:30px 0 0;padding:26px 0 40px;border-top:1px solid var(--line)}
+.after h2{font:600 26px var(--head);margin:0 0 10px}
+.after ul{padding-left:20px;color:#d9d5f5}
+.after li{margin:6px 0}
+.note{color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--mint);color:#06201a;font-weight:600;padding:12px 18px;border-radius:12px;transition:transform .25s,opacity .25s,visibility .25s;z-index:9}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap">
+  <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 18c-1-4-4-6-8-8M16 18c1-5 0-9-1-13M16 18c2-3 6-4 10-4M16 18c3 1 5 4 6 8M16 18c-3 2-6 2-9 6" fill="none" stroke="#5ff2cf" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="18" r="5" fill="#8f7cff"/><circle cx="16" cy="18" r="2.2" fill="#fff"/></svg>Neura launch checklist</p>
+  <h1>Get Neura on the <em>App Store</em></h1>
+  <p class="lead">About 6 to 8 hours of your time, spread over 3 to 5 days. Most of the waiting is Apple: a day or two to approve your developer account, then a day or two to review the app. Tick each step as you finish it; your progress is saved.</p>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="pnum"></b></div>
+  <div class="next" id="next"></div>
+  <div class="stages" id="stages"></div>
+</div></header>
+<div class="figs wrap" style="padding:0">
+  <div><b>$99 a year</b><span>Apple Developer Program, the only must-pay</span></div>
+  <div><b>Free</b><span>Supabase, Google sign-in, GitHub Pages, Resend</span></div>
+  <div><b>About 4¢</b><span>per Claude read, from credits you prepay</span></div>
+  <div><b>About $10 a year</b><span>a domain, only if you keep email sign-in</span></div>
+</div>
+<div class="fill"><div class="wrap">
+  <h2>Fill in two names once</h2>
+  <p>Every link and value below updates to match, so you can copy them straight in.</p>
+  <div class="fields">
+    <label for="fgh">Your GitHub username (Stage 4)<input type="text" id="fgh" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname"></label>
+    <label for="fref">Your Supabase project ref (Stage 5: the part before .supabase.co)<input type="text" id="fref" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="abcdefghijklmnop"></label>
+  </div>
+</div></div>
+<main class="wrap" id="list"></main>
+<div class="wrap after">
+  <h2>After launch</h2>
+  <ul>
+    <li><b>Watch costs for the first week:</b> Claude Console, Usage page. If it climbs, set the <code>NEURA_MODEL</code> secret to <code>claude-sonnet-5-5</code> (about half the price), no app update needed.</li>
+    <li><b>Answer reviews</b> in App Store Connect, Ratings and Reviews. Early replies help a lot.</li>
+    <li><b>Updates:</b> change files in <code>www/</code>, run <code>npm run sync</code>, raise the Build number in Xcode, then Archive and Upload again.</li>
+    <li><b>Android next:</b> LAUNCH.md, Part 6 walks you through Google Play with the same code.</li>
+    <li><b>Every 5 months:</b> renew the Sign in with Apple secret in Supabase.</li>
+  </ul>
+  <p class="note">The full details for every step are also in LAUNCH.md and store/listing.md inside your Neura folder.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const L = {"desc": "Your brain is running patterns all day. Neura helps you see them, and change them.\n\nSAY ANYTHING\nVent, ramble or celebrate. Neura's coach, powered by Claude from Anthropic, reads what you wrote and shows you:\n\u2022 the pattern you are in, like overthinking, procrastination, self-criticism or catastrophizing\n\u2022 which brain regions are doing the heavy lifting, on a 3D brain you can spin\n\u2022 the chemistry involved, and what is really going on in plain words\n\u2022 thinking traps in your own sentences, and a kinder, truer reframe\n\u2022 how today connects to your past patterns, your goals and your timing\n\u2022 gentle questions about where a pattern may have started\n\nSHIFT YOUR STATE IN MINUTES\nBreathing, grounding, urge surfing, a two-minute start, self-compassion, NSDR and more. Rate how you feel before and after, and Neura learns which tools actually work for you.\n\nGOALS THAT PLAN FOR YOUR WEAK SPOTS\nSet a goal for the week, month or year. Neura uses your own patterns to predict where you are likely to slip, writes an if-then plan for each, spaces out milestones with surprise rewards, and gives you a brain chemistry playbook to keep it rewarding.\n\nA BRAIN THAT GROWS WITH YOU\nEvery talk, tool, lesson and check-in lights up the regions it used on your own 3D brain, and grows a branch on your personal neuron. Light all three daily sparks for a full bloom. Skip a few days and it dims a little, the way unused connections fade. Come back and it lights up again.\n\nLEARN HOW YOUR BRAIN WORKS\nA 3D brain atlas and bite-size lessons with quick quizzes, plus a new brain fact every day.\n\nPRIVATE BY DESIGN\nSign in with Apple, Google or your email, and your journal syncs privately to your own account, so a new phone picks up right where you left off. Claude analysis asks before it starts, and you can switch it off any time. No ads, no tracking, and your data is never sold.\n\nNeura is a learning and self-reflection tool based on mainstream psychology and neuroscience. It is not therapy or medical care. If you are in crisis, it points you to real people who can help.", "notes": "Neura is a self-reflection and psychology-education app.\nAI disclosure: analysis is written by Claude (Anthropic) through our own server function. Before anything is sent, the app shows a permission screen (on the first talk) that explains what is shared and with whom. Users can decline, or switch it off later in You > Settings; an on-device engine then reads everything and no text is sent to Anthropic.\nSign-in is required so each person's journal syncs privately to their own account. Reviewers can create a free account in seconds with \"Continue with Apple\", or use the demo Google account below with \"Continue with Google\".\nDemo account (Continue with Google): [reviewer Gmail address] / [password]\nTo try it: sign in, finish the short welcome, then tap \"What's on your mind?\" and type something like \"I keep putting off my work and feel anxious at night\". You will see the pattern read, the 3D brain view and suggested tools.\nNative features: daily local reminders (You > Settings), haptics, voice dictation (microphone button in Talk), offline use, and the share sheet.\nSafety: messages that mention suicide or self-harm show crisis line numbers. The app states clearly that it is not therapy or medical advice.\nAccount deletion: You > Your data > Delete my account. It permanently deletes the account and all its data.", "promo": "Tell Neura what's on your mind. It names the pattern, lights up the brain regions behind it, and hands you a way to shift it. Then watch your brain light up.", "kw": "mood,journal,cbt,anxiety,overthinking,habits,mindfulness,neuroscience,psychology,focus,self care"};
+const S = [
+ { n: 'Decide', t: '10 minutes', steps: [
+  { id: 'acct', h: 'Choose an individual or organization account', d: `<p><b>Individual</b> is quickest: the App Store shows your legal name as the seller. <b>Organization</b> shows your company name instead, but needs a registered company and a free D-U-N-S number, which can take up to two weeks.</p><p>Most solo makers start as an individual. You can ask Apple to switch you to an organization later.</p>` },
+  { id: 'name', h: 'Check the name is free', d: `<p>Search the App Store for the name. Names are unique across the whole store. On the phone's home screen the app is still just called Neura.</p>`, c: [['Store name', 'Neura: Brain Coach'], ['Backups if it is taken', 'Neura: Mind & Brain Coach\nNeura: Pattern Coach']] },
+  { id: 'mail', h: 'Decide on email sign-in', d: `<p>Email codes need your own domain (about $10 a year) and a free Resend account. The fastest launch is Apple and Google sign-in only, adding email in an update. To do that, change this line in <code>www/js/config.js</code>:</p>`, c: [['Apple and Google only', "SIGN_IN_WITH: ['apple', 'google'],"]] }
+ ]},
+ { n: 'Developer account', t: '15 minutes, then 1–2 days', steps: [
+  { id: 'enroll', h: 'Enroll in the Apple Developer Program', d: `<p>$99 a year. Easiest on your iPhone: get the <b>Apple Developer</b> app, open Account, tap <b>Enroll now</b>. Use the Apple ID you want to own Neura, with two-factor authentication on.</p>`, l: [['Enroll on the web', 'https://developer.apple.com/programs/enroll/']] },
+  { id: 'approved', h: 'Wait for the welcome email', wait: 1, d: `<p>Usually 24 to 48 hours. Carry on with the next stages while you wait; only Sign in with Apple and the upload need the approved account.</p>` }
+ ]},
+ { n: 'Your Mac', t: 'About 1 hour', steps: [
+  { id: 'xcode', h: 'Install Xcode 26 or newer', d: `<p>From the Mac App Store. Apple only accepts apps built with Xcode 26 and the iOS 26 SDK or later. It is a big download, so start it first, then open it once to finish installing.</p>`, l: [['Xcode on the Mac App Store', 'https://apps.apple.com/app/xcode/id497799835']] },
+  { id: 'node', h: 'Install Node.js 24 LTS', d: `<p>On nodejs.org, click the LTS download for macOS and run the installer.</p>`, l: [['nodejs.org', 'https://nodejs.org']] },
+  { id: 'unzip', h: 'Unzip Neura and install its parts', d: `<p>Put <code>neura.zip</code> in your Documents folder and double-click it. Open <b>Terminal</b> (Cmd+Space, type Terminal) and paste these one at a time:</p>`, c: [['', 'cd ~/Documents/neura'], ['', 'npm install']] },
+  { id: 'cfg', h: 'Put your name and support email in', d: `<p>Open <code>www/js/config.js</code> in TextEdit and fill in <code>OWNER_NAME</code> (your name or company) and <code>SUPPORT_EMAIL</code>. Use an address you check: it is shown publicly on your store page.</p>` },
+  { id: 'run', h: 'Run Neura on your iPhone', d: `<ol><li>Paste these in Terminal. The second one opens Xcode.</li><li>In Xcode: click <b>App</b> in the left bar, then <b>Signing &amp; Capabilities</b>, then <b>Team</b>, and add your Apple ID.</li><li>On your iPhone: Settings, Privacy &amp; Security, <b>Developer Mode</b> on.</li><li>Plug the iPhone in, pick it at the top of Xcode and press ▶.</li></ol><p>Sign-in is not connected yet, so tap <b>Continue on this device for now</b>. That is expected.</p>`, c: [['', 'npm run setup:native -- ios'], ['', 'npm run ios']] }
+ ]},
+ { n: 'Web pages', t: '20 minutes', steps: [
+  { id: 'pages', h: 'Publish the privacy and support pages', d: `<ol><li>Make a free GitHub account and a new <b>public</b> repository named <code>neura</code>.</li><li><b>Add file</b>, <b>Upload files</b>, and drag in everything <b>inside</b> the <code>www</code> folder. Commit.</li><li><b>Settings</b>, <b>Pages</b>: deploy from branch <code>main</code>, folder <code>/ (root)</code>, Save.</li></ol><p>A minute later these links work. Apple needs both. Upload <code>www</code> again whenever you change <code>config.js</code>, so the pages show your name and email.</p>`, c: [['Privacy policy URL', 'https://{gh}.github.io/neura/privacy.html'], ['Support URL', 'https://{gh}.github.io/neura/support.html']], l: [['New repository', 'https://github.com/new'], ['Want the full web version too? Put Neura online', 'https://claude.ai/artifact/Ty999jeBB7gi2JFgUqokFt']] }
+ ]},
+ { n: 'Sign-in', t: 'About 1 hour', steps: [
+  { id: 'supa', h: 'Create the Supabase project', d: `<ol><li>supabase.com, <b>New project</b>. Pick a region near your users and save the database password.</li><li><b>SQL Editor</b>, New query: paste all of <code>supabase/schema.sql</code>, press Run.</li><li><b>Project Settings</b>, <b>API Keys</b>: copy the Project URL and the <b>publishable</b> key into <code>config.js</code> as <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>. Never the secret key.</li><li><b>Authentication</b>, Sign In / Providers: make sure anonymous sign-ins are <b>off</b>.</li></ol><p>Then fill in your project ref at the top of this page.</p>`, l: [['supabase.com', 'https://supabase.com/dashboard']] },
+  { id: 'google', h: 'Turn on Sign in with Google', d: `<ol><li>Google Cloud console: create a project called Neura.</li><li><b>Google Auth Platform</b>, <b>Branding</b>: app name Neura, your support email, your privacy policy URL. Audience: External, then <b>Publish app</b>.</li><li><b>Clients</b>, <b>Create client</b>, Web application. Add the redirect URI below.</li><li>Copy the Client ID and Client secret into Supabase: Authentication, Sign In / Providers, <b>Google</b>. Enable and save.</li></ol>`, c: [['Authorized redirect URI', 'https://{ref}.supabase.co/auth/v1/callback']], l: [['Google Cloud console', 'https://console.cloud.google.com']] },
+  { id: 'apple', h: 'Turn on Sign in with Apple', tag: 'needs the approved account', d: `<ol><li>Apple Developer, <b>Identifiers</b>: open (or add) the App ID below and tick <b>Sign in with Apple</b>.</li><li>Identifiers, <b>+</b>, <b>Services IDs</b>: use the Services ID below. Configure Sign in with Apple with the domain and return URL below.</li><li><b>Keys</b>, <b>+</b>: tick Sign in with Apple, download the <code>.p8</code> file, and note the Key ID and your Team ID (top right).</li><li>Supabase, Providers, <b>Apple</b>: Client IDs = the Services ID. For the secret, use the generator Supabase links there with your Team ID, Key ID and <code>.p8</code> file.</li></ol>`, c: [['App ID', 'app.neura.mind'], ['Services ID', 'app.neura.mind.signin'], ['Domain', '{ref}.supabase.co'], ['Return URL', 'https://{ref}.supabase.co/auth/v1/callback']], l: [['Certificates, Identifiers & Profiles', 'https://developer.apple.com/account/resources/identifiers/list']] },
+  { id: 'remind', h: 'Set a reminder for 5 months from now', d: `<p>Apple's sign-in secret expires every 6 months. Make a new one the same way and paste it into Supabase, or Apple sign-in stops working.</p>` },
+  { id: 'urls', h: 'Tell Supabase where to send people back', d: `<p>Supabase, Authentication, <b>URL Configuration</b>. Set the Site URL, and add both Redirect URLs.</p>`, c: [['Site URL', 'https://{gh}.github.io/neura/'], ['Redirect URL for the app', 'app.neura.mind://auth'], ['Redirect URL for the web', 'https://{gh}.github.io/neura/'], ['Redirect URL for the web', 'https://{gh}.github.io/neura/index.html']] },
+  { id: 'email', h: 'Email codes', tag: 'skip if Apple and Google only', d: `<ol><li>Buy a domain. At resend.com add it, add the DNS records it shows, and create an API key.</li><li>Supabase, Authentication, <b>Emails</b>, SMTP Settings: host, port 465, username <code>resend</code>, password = your Resend key, sender like hello@yourdomain.</li><li>Emails, <b>Templates</b>: put the template below into both <b>Magic link or OTP</b> and <b>Confirm sign up</b> (new people get the second one). Do this after SMTP: new free projects can't change templates before.</li></ol>`, c: [['SMTP host', 'smtp.resend.com'], ['Email template, for both', '<h2>Your Neura code</h2>\n<p>Enter this code in the app: <strong>{{ .Token }}</strong></p>\n<p>It expires in an hour. If you didn\'t ask for it, ignore this email.</p>']], l: [['resend.com', 'https://resend.com']] }
+ ]},
+ { n: 'Claude', t: '30 minutes', steps: [
+  { id: 'key', h: 'Get a Claude API key', d: `<p>Claude Console (separate from claude.ai): <b>Billing</b>, buy $5 to $20 of credits and leave auto-reload off, so you can never be charged more. Then <b>API keys</b>, Create key. It goes into Supabase only, never into the app.</p>`, l: [['Claude Console', 'https://platform.claude.com']] },
+  { id: 'fn', h: 'Deploy Neura\'s Claude function', d: `<ol><li>Supabase, <b>Edge Functions</b>, Deploy a new function, Via Editor. Name it exactly as below.</li><li>Paste everything from <code>supabase/functions/neura-mind/index.ts</code> and Deploy.</li><li>Leave <b>Verify JWT</b> on, as it is by default. Only signed-in people can use the function.</li><li>Edge Functions, <b>Secrets</b>: add the secret below with your key as the value.</li></ol>`, c: [['Function name', 'neura-mind'], ['Secret name', 'ANTHROPIC_API_KEY']] },
+  { id: 'on', h: 'Switch Claude on in the app', d: `<p>In <code>www/js/config.js</code>, change <code>CLAUDE_ANALYSIS</code> to true:</p>`, c: [['', 'CLAUDE_ANALYSIS: true,']] }
+ ]},
+ { n: 'Test', t: 'About 1 hour', steps: [
+  { id: 'sync', h: 'Rebuild with your settings', d: `<p>Paste both in Terminal, then press ▶ in Xcode again.</p>`, c: [['', 'npm run setup:native'], ['', 'npm run sync']] },
+  { id: 'tsign', h: 'Try every way to sign in', d: `<p>Sign in with Apple, then sign out (You, Your data, Sign out). Do the same with Google, then email if you kept it. A new account goes to the welcome steps; a returning one lands on home with everything back.</p>` },
+  { id: 'tclaude', h: 'Check Claude reads your talks', d: `<p>Write a talk and tap <b>Use Claude</b>. The read should end with "Read by Claude".</p>` },
+  { id: 'tdel', h: 'Check account deletion', d: `<p>With a throwaway account: You, <b>Delete my account</b>. You should land back on the sign-in screen. Apple checks this.</p>` },
+  { id: 'rev', h: 'Make a Google account for Apple\'s reviewers', d: `<p>A fresh Gmail just for reviewers, with 2-step verification <b>off</b> so they are not stuck at a code. Sign in to Neura with it once and write one talk so they see a real read.</p>` }
+ ]},
+ { n: 'App Store Connect', t: '1–2 hours', steps: [
+  { id: 'new', h: 'Create the app record', d: `<p>App Store Connect, <b>Apps</b>, <b>+</b>, New App: platform iOS, primary language English, the name, the Bundle ID and SKU below, Full access. The Bundle ID shows up once you have built with your paid team in Xcode, or added the App ID in Stage 5.</p>`, c: [['Name', 'Neura: Brain Coach'], ['Bundle ID', 'app.neura.mind'], ['SKU', 'neura-001']], l: [['App Store Connect', 'https://appstoreconnect.apple.com']] },
+  { id: 'info', h: 'App information', d: `<p>Subtitle below. Category <b>Health &amp; Fitness</b>, secondary <b>Education</b>. Content rights: it does not use third-party content.</p>`, c: [['Subtitle', 'See your patterns. Rewire them.']] },
+  { id: 'age', h: 'Age rating', d: `<p>Answer Apple's questionnaire honestly: Neura covers mental health and wellness topics and links to crisis lines; it has no chat between users and no open web browsing. Apple works out the rating from your answers.</p>` },
+  { id: 'dsa', h: 'EU trader status', d: `<p>App Store Connect asks whether you are a "trader" under the EU's Digital Services Act. If you run Neura as a business or plan to charge, you are, and your address, phone and email are shown to EU customers. A free app made by a private person can usually answer no. If you skip this, Neura is not offered in the EU.</p>` },
+  { id: 'priv', h: 'App Privacy', d: `<p>Add the privacy policy URL, then declare these. Each one is <b>linked to the user</b>, <b>not used for tracking</b>, purpose <b>App Functionality</b>:</p><ul><li>Contact Info: Email Address, Name</li><li>Identifiers: User ID</li><li>User Content: Other User Content</li><li>Health &amp; Fitness: Health (mood check-ins)</li></ul>`, c: [['Privacy policy URL', 'https://{gh}.github.io/neura/privacy.html']] },
+  { id: 'price', h: 'Price and availability', d: `<p>Price: <b>Free</b>. Countries: all, except remove <b>China mainland</b>, where apps with generative AI need a government licence.</p>` },
+  { id: 'text', h: 'Store page text', d: `<p>On the 1.0 version page, paste these. Copyright is the year and your name, for example 2026 Your Name.</p>`, c: [['Promotional text', L.promo], ['Description', L.desc], ['Keywords', L.kw], ['Support URL', 'https://{gh}.github.io/neura/support.html']] },
+  { id: 'shots', h: 'Screenshots', d: `<p>Apple needs the 6.9-inch iPhone size, 1320 × 2868 pixels. In Xcode, pick the <b>iPhone 17 Pro Max</b> simulator, press ▶, sign in, and press Cmd+S on each screen. Three to six is plenty: the glowing brain on home, a talk read, the reframe, a goal plan, tools, the brain atlas.</p>` },
+  { id: 'review', h: 'App Review information', d: `<p>Tick <b>Sign-in required</b> and enter the reviewer Gmail and its password (they use Continue with Google). Add your contact details, then paste the notes below, putting the reviewer Gmail where it says.</p>`, c: [['Notes', L.notes]] }
+ ]},
+ { n: 'Submit', t: '1 hour, then 1–2 days', steps: [
+  { id: 'ver', h: 'Set the version, iPhone only', d: `<p>Xcode, App, <b>General</b>: Version <code>1.0</code>, Build <code>1</code>. Under Supported Destinations remove iPad, Mac and Vision, so Apple does not ask for iPad screenshots. Under Signing, Team = your paid team.</p>` },
+  { id: 'arch', h: 'Archive and upload', d: `<p>At the top of Xcode pick <b>Any iOS Device (arm64)</b>, then <b>Product</b>, <b>Archive</b>. When it finishes: <b>Distribute App</b>, App Store Connect, Upload. The encryption question is already answered inside the app.</p>` },
+  { id: 'tf', h: 'Test the real build in TestFlight', d: `<p>After 10 to 30 minutes the build appears under TestFlight. Install the TestFlight app on your iPhone and check sign-in and one talk.</p>` },
+  { id: 'submit', h: 'Submit for review', d: `<p>App Store tab, version 1.0: pick your build under <b>Build</b>, choose <b>Manually release this version</b> so you pick launch day, then <b>Add for Review</b> and <b>Submit to App Review</b>.</p>` },
+  { id: 'wait2', h: 'Wait for Apple\'s review', wait: 1, d: `<p>Usually 24 to 48 hours. If Apple rejects it, the message names a guideline; reply in App Store Connect, fix, and upload a new build with a higher Build number. The usual ones:</p><ul><li><b>2.1</b>, could not sign in: check the reviewer Gmail works without 2-step verification.</li><li><b>4.8</b>, login services: Sign in with Apple must stay alongside Google.</li><li><b>5.1.1(v)</b>, account deletion: it is in You, Your data, Delete my account. Say so in your reply.</li><li><b>4.2</b>, minimum functionality: point to the native features in your notes: reminders, haptics, dictation, offline use.</li></ul>` },
+  { id: 'live', h: 'Release it', d: `<p>When the status says <b>Pending Developer Release</b>, press <b>Release This Version</b>. Neura shows up in search within about a day. Share the link from App Information, View on App Store.</p>` }
+ ]}
+];
+const all = S.flatMap((s, i) => s.steps.map(x => Object.assign(x, { si: i })));
+const K = 'neura-appstore-v1';
+let st = { done: {}, gh: '', ref: '', u: 0 };
+try { const v = JSON.parse(localStorage.getItem(K) || 'null'); if (v && typeof v === 'object') st = Object.assign(st, v); } catch (e) {}
+const $ = q => document.querySelector(q);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fillT = t => t.replace(/\{gh\}/g, st.gh || 'YOURNAME').replace(/\{ref\}/g, st.ref || 'YOUR-PROJECT-REF');
+const copies = [];
+function stepHTML(x) {
+  const cs = (x.c || []).map(([lab, t]) => { const k = copies.push(t) - 1; return `<div class="cp">${lab ? `<small>${esc(lab)}</small>` : ''}<pre data-k="${k}">${esc(fillT(t))}</pre><button type="button" data-copy="${k}">Copy</button></div>`; }).join('');
+  const ls = (x.l || []).map(([lab, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(lab)} ↗</a>`).join('');
+  return `<article class="step" id="s-${x.id}"><label class="tick"><input type="checkbox" data-id="${x.id}" aria-label="Done: ${esc(x.h)}"><span></span></label>
+    <div class="body"><h3>${esc(x.h)}${x.wait ? '<span class="tag">waiting</span>' : ''}${x.tag ? `<span class="tag">${esc(x.tag)}</span>` : ''}</h3><button type="button" class="reopen" data-open="${x.id}">Show the steps again</button>
+    <div class="more"><div class="d">${x.d}</div>${cs ? `<div class="cps">${cs}</div>` : ''}${ls ? `<div class="lk">${ls}</div>` : ''}</div></div></article>`;
+}
+$('#list').innerHTML = S.map((s, i) => `<section class="stage" id="st-${i}"><div class="sh"><h2>Stage ${i + 1}: ${esc(s.n)}</h2><span>${esc(s.t)}</span><span class="cnt" id="cnt-${i}"></span></div>${s.steps.map(stepHTML).join('')}</section>`).join('');
+$('#stages').innerHTML = S.map((s, i) => `<button type="button" class="stg" data-st="${i}"><b>${i + 1}. ${esc(s.n)}</b><span>${esc(s.t)}</span><div class="mini"><i id="mini-${i}"></i></div></button>`).join('');
+function paint() {
+  const n = all.filter(x => st.done[x.id]).length;
+  $('#pbar').style.width = (100 * n / all.length) + '%';
+  $('#pnum').textContent = `${n} of ${all.length} done`;
+  const nx = all.find(x => !st.done[x.id]);
+  S.forEach((s, i) => {
+    const d = s.steps.filter(x => st.done[x.id]).length;
+    $('#mini-' + i).style.width = (100 * d / s.steps.length) + '%';
+    $('#cnt-' + i).textContent = `${d} of ${s.steps.length}`;
+    const b = document.querySelector(`[data-st="${i}"]`);
+    b.classList.toggle('full', d === s.steps.length); b.classList.toggle('cur', !!nx && nx.si === i);
+  });
+  all.forEach(x => { const el = $('#s-' + x.id), on = !!st.done[x.id]; el.classList.toggle('done', on); if (!on) el.classList.remove('open'); el.querySelector('input').checked = on; });
+  $('#next').innerHTML = nx
+    ? `<p><small>Do this next · Stage ${nx.si + 1}: ${esc(S[nx.si].n)}</small><strong>${esc(nx.h)}</strong></p><button type="button" class="go alt" data-jump="${nx.id}">Show me</button><button type="button" class="go" data-mark="${nx.id}">Mark done</button>`
+    : `<p><small>All ${all.length} steps done</small><strong>Neura is on the App Store. Well done.</strong></p>`;
+}
+function fills() { document.querySelectorAll('pre[data-k]').forEach(p => { p.textContent = fillT(copies[+p.dataset.k]); }); }
+let db = null, ref = null, busy = false, again = false;
+async function push() { if (!ref) return; if (busy) { again = true; return; } busy = true; try { await ref.set({ done: st.done, gh: st.gh, ref: st.ref, u: st.u }); } catch (e) {} busy = false; if (again) { again = false; push(); } }
+let pt = 0;
+function save() { st.u = Date.now(); try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} clearTimeout(pt); pt = setTimeout(push, 500); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.id; if (!id) return; if (e.target.checked) st.done[id] = Date.now(); else delete st.done[id]; save(); paint(); });
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { const t = fillT(copies[+c.dataset.copy]); const done = () => { c.textContent = 'Copied'; c.classList.add('ok'); setTimeout(() => { c.textContent = 'Copy'; c.classList.remove('ok'); }, 1400); };
+    try { navigator.clipboard.writeText(t).then(done, () => { selectPre(c); toast('Selected. Press Cmd+C to copy.'); }); } catch (err) { selectPre(c); toast('Selected. Press Cmd+C to copy.'); } return; }
+  const m = e.target.closest('[data-mark]'); if (m) { st.done[m.dataset.mark] = Date.now(); save(); paint(); toast('Nice. On to the next one.'); return; }
+  const j = e.target.closest('[data-jump]'); if (j) { $('#s-' + j.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const s = e.target.closest('[data-st]'); if (s) { $('#st-' + s.dataset.st).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const o = e.target.closest('[data-open]'); if (o) { $('#s-' + o.dataset.open).classList.toggle('open'); }
+});
+function selectPre(btn) { const p = btn.parentNode.querySelector('pre'); const r = document.createRange(); r.selectNodeContents(p); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+const clean = v => v.trim().replace(/^https?:\/\//, '').replace(/\.supabase\.co.*$/, '').replace(/\.github\.io.*$/, '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 60);
+['gh', 'ref'].forEach(k => { const el = $('#f' + k); el.value = st[k]; el.addEventListener('input', () => { st[k] = clean(el.value); save(); fills(); }); });
+paint();
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; ref = d.doc('data/users/' + id + '/appstore');
+    const snap = await Promise.race([ref.get(), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 10000))]);
+    const fresh = !(snap.metadata && snap.metadata.fromCache);
+    if (snap.exists) {
+      const v = snap.data();
+      if ((v.u || 0) > (st.u || 0)) { st = { done: Object.assign({}, v.done), gh: v.gh || '', ref: v.ref || '', u: v.u }; try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} $('#fgh').value = st.gh; $('#fref').value = st.ref; fills(); paint(); }
+      else if (fresh && (st.u || 0) > (v.u || 0)) push();
+    } else if (fresh && st.u) push();
+  } catch (e) {}
+})();
+}
+</script>
+</body></html>

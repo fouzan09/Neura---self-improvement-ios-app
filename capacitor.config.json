@@ -1,0 +1,30 @@
+{
+  "appId": "app.neura.mind",
+  "appName": "Neura",
+  "webDir": "www",
+  "backgroundColor": "#0a0a1c",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0a0a1c",
+    "scrollEnabled": false
+  },
+  "android": {
+    "backgroundColor": "#0a0a1c"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 0,
+      "backgroundColor": "#0a0a1c",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#8f7cff"
+    },
+    "Keyboard": {
+      "resize": "body",
+      "resizeOnFullScreen": true
+    }
+  }
+}
