@@ -63,7 +63,7 @@ Then run `npm run sync`.
 
 People sign in with Apple, Google or an emailed code, and their data syncs to their own account. Claude writes Neura's analysis, chat replies, goal plans, coaching, deep pattern reads and origin stories, through a small function on the same Supabase project, so your Anthropic key never sits inside the app where someone could pull it out. If Claude is ever unreachable, Neura quietly falls back to its on-device engine.
 
-Until Part 3 is done, the sign-in screen shows a note and a "Continue on this device for now" button, so you can still test on your phone.
+Until Part 3 is done, the sign-in screen shows a single **Get started** button and says accounts are coming soon: everything is saved on the device only. So you can test on your phone, and visitors to the website can already use Neura.
 
 **1. Create the Supabase project (free)**
 1. https://supabase.com → **New project**. Pick a region close to your users and save the database password somewhere safe.

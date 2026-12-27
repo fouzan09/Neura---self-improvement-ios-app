@@ -987,7 +987,7 @@ function renderSync() {
   } else if (mode === 'claude') {
     html = `<div><h3>Your account</h3><p class="small mute" style="margin-top:4px">Signed in with your Claude account. Your data is saved privately to it and on this device.</p></div><div class="row"><button class="btn sm ghost" id="signOut">Sign out</button></div>`;
   } else if (mode === 'none') {
-    html = `<div><h3>Your account</h3><p class="small mute" style="margin-top:4px">Sign-in is not connected yet, so your data is only on this device. Add your Supabase details to js/config.js to turn on accounts.</p></div><div class="row"><button class="btn sm ghost" id="signOut">Back to sign-in</button></div>`;
+    html = `<div><h3>Your account</h3><p class="small mute" style="margin-top:4px">Accounts are coming soon. Until then, your data is saved on this device only, so export a backup now and then.</p></div>`;
   } else {
     html = `<div><h3>Backup</h3><p class="small mute" style="margin-top:4px">Your data is saved on this device. Export a backup file now and then so you never lose your growth.</p></div>`;
   }
@@ -1509,6 +1509,17 @@ function gate(msg = '') {
   if (Native.platform === 'android') order.sort((a, b) => (b === 'google') - (a === 'google'));
   const btn = p => `<button class="abtn ${p}" data-auth="${p}">${AUTH_IC[p]}<span>Continue with ${AUTH_NAME[p]}</span></button>`;
   const names = order.map(p => AUTH_NAME[p]).join(', ').replace(/, ([^,]*)$/, ' or $1');
+  if (mode === 'none') {
+    gateShell(`
+    <div class="glogo">${LOGO()}<span>Neura</span></div>
+    <h1>Your brain,<br><em>understood.</em></h1>
+    <p class="mute">See the patterns behind what you think and feel, and change them. Free.</p>
+    ${msg ? `<p class="small gmsg" role="alert">${esc(msg)}</p>` : ''}
+    <button class="btn hot wide" data-auth="device">Get started ${I.arrow}</button>
+    <p class="small mute center">Accounts are coming soon. Until then, your talks, growth and goals are saved on this device only.</p>
+    <p class="small mute center">By continuing you agree to the <button class="lnk" data-doc="terms">Terms</button> and <button class="lnk" data-doc="privacy">Privacy Policy</button>.</p>`, 'spin');
+    return;
+  }
   gateShell(`
     <div class="glogo">${LOGO()}<span>Neura</span></div>
     <h1>Your brain,<br><em>understood.</em></h1>
@@ -1519,7 +1530,6 @@ function gate(msg = '') {
       ${order.map(btn).join('')}
     </div>
     ${mode === 'claude' ? `<p class="small mute center">In the app, people sign in with ${esc(names)}. This preview uses your Claude account, so your data stays private to you.</p>` : ''}
-    ${mode === 'none' ? `<p class="small gwarn">Sign-in is not connected yet. Add your Supabase details to js/config.js (LAUNCH.md, Part 3) and these buttons go live.</p><button class="btn sm ghost" data-auth="device">Continue on this device for now</button>` : ''}
     <p class="small mute center">By continuing you agree to the <button class="lnk" data-doc="terms">Terms</button> and <button class="lnk" data-doc="privacy">Privacy Policy</button>.</p>`, 'spin');
   if (mode === 'claude' && !claudeFirst) claudeName();
 }
