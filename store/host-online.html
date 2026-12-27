@@ -157,10 +157,10 @@ const L = {"sql": "-- Neura cloud backup and Claude analysis: run this once in y
 const CONFIG = () => cfgText();
 const S = [
  { n: 'Website', t: '20 minutes', why: 'GitHub hosts Neura\'s website for free. You upload the files once; after that the site is always on.', steps: [
-  { id: 'gh', h: 'Make a free GitHub account', d: `<p>Already have one? Just type your username below.</p>`, f: ['gh'], l: [['Sign up at GitHub', 'https://github.com/signup']] },
-  { id: 'repo', h: 'Create an empty repository called neura', d: `<ol><li>Open the link below.</li><li>Repository name: <code>neura</code>. Keep it <b>Public</b>: free hosting needs that, and the website holds nothing secret.</li><li>Leave the rest as it is and press <b>Create repository</b>.</li></ol>`, c: [['Repository name', 'neura']], l: [['Create a repository', 'https://github.com/new']] },
-  { id: 'upload', h: 'Upload the app', d: `<ol><li>Double-click <code>neura.zip</code> to unzip it. Open the <code>neura</code> folder, then the <code>www</code> folder inside it.</li><li>Press Cmd+A to select everything inside <code>www</code>.</li><li>On your new repository's page, click <b>uploading an existing file</b> and drag the selected files and folders onto the page.</li><li>When every file has finished, press <b>Commit changes</b>.</li></ol><p>Check: the repository's front page lists <code>index.html</code> and the folders <code>css</code>, <code>fonts</code>, <code>icons</code>, <code>js</code> and <code>vendor</code> directly, not inside a <code>www</code> folder. If a folder is missing, try the upload again in Chrome.</p>`, l: [['Your repository', 'https://github.com/{gh}/neura']] },
-  { id: 'pages', h: 'Turn on GitHub Pages', d: `<ol><li>In the repository: <b>Settings</b>, then <b>Pages</b> in the left bar.</li><li>Source: <b>Deploy from a branch</b>. Branch: <b>main</b>, folder <b>/ (root)</b>. Save.</li><li>Wait a minute or two, until the page says your site is live.</li></ol>`, l: [['Pages settings', 'https://github.com/{gh}/neura/settings/pages']] },
+  { id: 'gh', h: 'Make a free GitHub account', d: `<p>Already have one? Type your username below, or paste your repository's link if you already made one.</p>`, f: ['gh'], l: [['Sign up at GitHub', 'https://github.com/signup']] },
+  { id: 'repo', h: 'Create an empty repository called neura', d: `<ol><li>Open the link below.</li><li>Repository name: <code>neura</code>. Keep it <b>Public</b>: free hosting needs that, and the website holds nothing secret.</li><li>Leave the rest as it is and press <b>Create repository</b>.</li></ol><p>Used another name? Type it below. If Claude put the whole Neura folder into your repository for you, tick the box as well: the website then lives in its <code>www</code> folder.</p>`, f: ['repo'], t: ['www'], c: [['Repository name', 'neura']], l: [['Create a repository', 'https://github.com/new']] },
+  { id: 'upload', h: 'Upload the app', d: `<ol><li>Double-click <code>neura.zip</code> to unzip it. Open the <code>neura</code> folder, then the <code>www</code> folder inside it.</li><li>Press Cmd+A to select everything inside <code>www</code>.</li><li>On your new repository's page, click <b>uploading an existing file</b> and drag the selected files and folders onto the page.</li><li>When every file has finished, press <b>Commit changes</b>.</li></ol><p>Check: the repository's front page lists <code>index.html</code> and the folders <code>css</code>, <code>fonts</code>, <code>icons</code>, <code>js</code> and <code>vendor</code> directly, not inside a <code>www</code> folder. If a folder is missing, try the upload again in Chrome.</p><p>If Claude set up your repository, the files are already there: just tick this step.</p>`, l: [['Your repository', 'https://github.com/{gh}/{repo}']] },
+  { id: 'pages', h: 'Turn on GitHub Pages', d: `<ol><li>In the repository: <b>Settings</b>, then <b>Pages</b> in the left bar.</li><li>Source: <b>Deploy from a branch</b>. Branch: <b>main</b>, folder <b>/ (root)</b>. Save.</li><li>Wait a minute or two, until the page says your site is live.</li></ol><p>If Claude set up your repository, choose Source: <b>GitHub Actions</b> instead. Then open the <b>Actions</b> tab, pick <b>Publish website</b>, and press <b>Run workflow</b> (or <b>Re-run jobs</b> on a failed run). From then on, every change to the <code>www</code> folder publishes itself.</p>`, l: [['Pages settings', 'https://github.com/{gh}/{repo}/settings/pages'], ['Actions', 'https://github.com/{gh}/{repo}/actions']] },
   { id: 'live', h: 'Open your website', d: `<p>You should see Neura's sign-in screen with a note that sign-in is not connected yet. That is expected: the next stages connect it. Tap <b>Continue on this device for now</b> if you want to look around.</p>`, c: [['Your website', '{site}']], l: [['Open your website', '{site}']] }
  ]},
  { n: 'Database', t: '15 minutes', why: 'Supabase keeps everyone\'s accounts and data, and runs the small function that talks to Claude. Its free plan covers tens of thousands of users.', steps: [
@@ -179,14 +179,14 @@ const S = [
  { n: 'Connect', t: '15 minutes', why: 'Tells your website where its database is, and tells the database where your website is.', steps: [
   { id: 'urls', h: 'Give Supabase your website address', d: `<p>Supabase: <b>Authentication</b>, <b>URL Configuration</b>. Set the <b>Site URL</b>. Then under <b>Redirect URLs</b> press <b>Add URL</b> and add both addresses below. This is where people land after they sign in.</p>`, c: [['Site URL', '{site}'], ['Redirect URL', '{site}'], ['Redirect URL', '{site}index.html']], l: [['URL Configuration', '{sbp}/auth/url-configuration']] },
   { id: 'you', h: 'Add your name and support email', d: `<p>Shown in Neura's privacy policy, terms and help page, so people know who runs it and how to reach you. Use an address you check.</p>`, f: ['owner', 'mail'] },
-  { id: 'cfg', h: 'Put your settings into the website', d: `<p>This file is built from everything you typed on this page. It only holds public values, so it is safe on a public website.</p><ol><li>Choose the sign-in buttons. Start with Google; add email in Stage 7.</li><li>Press Copy on the file below.</li><li>Open <code>config.js</code> on GitHub with the link below. Select everything in the editor (Cmd+A), paste, and press <b>Commit changes</b>.</li></ol>`, t: ['google', 'email', 'apple'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/neura/edit/main/js/config.js']] },
+  { id: 'cfg', h: 'Put your settings into the website', d: `<p>This file is built from everything you typed on this page. It only holds public values, so it is safe on a public website.</p><ol><li>Choose the sign-in buttons. Start with Google; add email in Stage 7.</li><li>Press Copy on the file below.</li><li>Open <code>config.js</code> on GitHub with the link below. Select everything in the editor (Cmd+A), paste, and press <b>Commit changes</b>.</li></ol>`, t: ['google', 'email', 'apple'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/{repo}/edit/main/{cfgpath}']] },
   { id: 'test', h: 'Sign in for real', d: `<ol><li>Wait two minutes for GitHub to publish, then open your website and reload it with Cmd+Shift+R.</li><li>Press <b>Continue with Google</b>. Google's screen names your Supabase project's address (it ends in supabase.co). That is normal.</li><li>Go through the welcome steps and write a talk.</li><li>You, then <b>Sign out</b>. Sign in again: your talk is still there. It is in your database (Supabase, <b>Table Editor</b>, <code>entries</code>).</li></ol>`, l: [['Open your website', '{site}']] }
  ]},
  { n: 'Claude', t: '30 minutes', why: 'Claude writes Neura\'s reads, replies and goal plans. Your Claude key stays inside Supabase, where nobody can pull it out of the website.', steps: [
   { id: 'ck', h: 'Get a Claude API key', d: `<ol><li>Make an account in the Claude Console. It is separate from a claude.ai account.</li><li><b>Billing</b>: add a card and buy credits. $5 is enough to try it. Leave auto-reload off, and you can never be charged more than you bought.</li><li><b>API keys</b>, <b>Create key</b>, and copy it. Never paste it on this page or into config.js: it goes into Supabase in the next steps.</li></ol>`, l: [['Claude Console', 'https://platform.claude.com']] },
   { id: 'cf', h: 'Add Neura\'s Claude function to Supabase', d: `<ol><li>Supabase: <b>Edge Functions</b> in the left bar, <b>Deploy a new function</b>, <b>Via Editor</b>.</li><li>Delete the sample code and paste the code below.</li><li>Set the function name, next to the Deploy button, to exactly <code>neura-mind</code>, then press <b>Deploy function</b>.</li><li>Leave <b>Verify JWT</b> switched on, as it is by default, so only signed-in people can use it.</li></ol>`, c: [['Function name', 'neura-mind'], ['Function code (the same as supabase/functions/neura-mind/index.ts)', L.fn]] },
   { id: 'cs', h: 'Give the function your Claude key', d: `<p>Supabase: <b>Edge Functions</b>, <b>Secrets</b>. Add a secret named <code>ANTHROPIC_API_KEY</code>, with your Claude key as its value, and Save.</p><p>Optional: a secret named <code>NEURA_DAILY_TOTAL</code> sets how many Claude reads the whole app can make in a day. If you leave it out, the limit is 300, which caps your bill.</p>`, c: [['Secret name', 'ANTHROPIC_API_KEY'], ['Optional secret: daily limit for the whole app', 'NEURA_DAILY_TOTAL']], l: [['Secrets', '{sbp}/functions/secrets']] },
-  { id: 'con', h: 'Switch Claude on in the website', d: `<p>Tick the box, copy the updated file, and replace <code>config.js</code> on GitHub again, the same way as before.</p>`, t: ['claude'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/neura/edit/main/js/config.js']] },
+  { id: 'con', h: 'Switch Claude on in the website', d: `<p>Tick the box, copy the updated file, and replace <code>config.js</code> on GitHub again, the same way as before.</p>`, t: ['claude'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/{repo}/edit/main/{cfgpath}']] },
   { id: 'ct', h: 'Check Claude reads a talk', d: `<p>Wait two minutes, reload your website, write a talk, and press <b>Use Claude</b> when Neura asks. The read should end with "Read by Claude".</p><p>If it says "on-device engine" instead, check the function is named <code>neura-mind</code> and the secret is named <code>ANTHROPIC_API_KEY</code>, then look at the function's <b>Logs</b> in Supabase.</p>`, l: [['Open your website', '{site}']] }
  ]},
  { n: 'Share', t: '5 minutes', why: 'Neura is live. Put it on your phone and send the link.', steps: [
@@ -198,22 +198,23 @@ const S = [
   { id: 'rs', h: 'Set up Resend to send the emails', d: `<ol><li>Make a free Resend account.</li><li><b>Domains</b>, <b>Add domain</b>: type your domain, then add the DNS records it shows at your domain registrar. Press Verify; it can take up to an hour.</li><li><b>API Keys</b>, <b>Create API key</b> with sending access. Copy it for the next step, not onto this page.</li></ol>`, l: [['Resend', 'https://resend.com']] },
   { id: 'smtp', h: 'Connect Resend to Supabase', d: `<p>Supabase: <b>Authentication</b>, <b>Emails</b>, <b>SMTP Settings</b>. Switch on custom SMTP and fill in the values below. The password is your Resend API key. Save.</p><p>Do this before the next step: new free Supabase projects can't change their email templates until custom SMTP is on.</p>`, c: [['Host', 'smtp.resend.com'], ['Port', '465'], ['Username', 'resend'], ['Sender email', 'hello@{dom}'], ['Sender name', 'Neura']], l: [['SMTP Settings', '{sbp}/auth/smtp']] },
   { id: 'tpl', h: 'Make the emails send a 6-digit code', d: `<p>Supabase: <b>Authentication</b>, <b>Emails</b>, <b>Templates</b>. Change both <b>Magic link or OTP</b> and <b>Confirm sign up</b>: set the subject, replace the body with the one below, and Save each. New people get the Confirm sign up email and returning people get the other one, so both need the code.</p><p>Then <b>Sign In / Providers</b>, <b>Email</b>: if you see <b>Email OTP Length</b>, make sure it is 6.</p>`, c: [['Subject', 'Your Neura code'], ['Body', L.email]], l: [['Magic link or OTP template', '{sbp}/auth/templates/magic-link-or-otp'], ['Confirm sign up template', '{sbp}/auth/templates/confirm-sign-up']] },
-  { id: 'eon', h: 'Add the email button to the website', d: `<p>Tick Email codes, copy the updated file, and replace <code>config.js</code> on GitHub again. Then try it with a friend's email address.</p>`, t: ['email'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/neura/edit/main/js/config.js']] }
+  { id: 'eon', h: 'Add the email button to the website', d: `<p>Tick Email codes, copy the updated file, and replace <code>config.js</code> on GitHub again. Then try it with a friend's email address.</p>`, t: ['email'], cfg: 1, c: [['www/js/config.js', CONFIG]], l: [['Edit config.js on GitHub', 'https://github.com/{gh}/{repo}/edit/main/{cfgpath}']] }
  ]}
 ];
 const F = {
-  gh: { lab: 'Your GitHub username', ph: 'yourname' },
+  gh: { lab: 'Your GitHub username or repository link', ph: 'yourname' },
+  repo: { lab: 'Repository name', ph: 'neura' },
   url: { lab: 'Project URL', ph: 'https://abcdefghijklmnopqrst.supabase.co' },
   key: { lab: 'Publishable key', ph: 'sb_publishable_...' },
   owner: { lab: 'Your name or company', ph: 'Your name' },
   mail: { lab: 'Support email', ph: 'you@example.com', type: 'email' },
   dom: { lab: 'Your domain', ph: 'yourdomain.com' }
 };
-const T = { google: 'Google', email: 'Email codes (set up in Stage 7)', apple: 'Apple (needs the paid Apple Developer Program)', claude: 'The Claude function is deployed and has its key' };
+const T = { google: 'Google', email: 'Email codes (set up in Stage 7)', apple: 'Apple (needs the paid Apple Developer Program)', claude: 'The Claude function is deployed and has its key', www: 'Claude set up my repository (the website is in its www folder)' };
 const all = S.flatMap((s, i) => s.steps.map(x => Object.assign(x, { si: i })));
 const core = all.filter(x => !S[x.si].opt);
 const K = 'neura-host-v1';
-let st = { done: {}, gh: '', url: '', key: '', owner: '', mail: '', dom: '', m: { google: true, email: false, apple: false }, claude: false, u: 0 };
+let st = { done: {}, gh: '', repo: '', www: false, url: '', key: '', owner: '', mail: '', dom: '', m: { google: true, email: false, apple: false }, claude: false, u: 0 };
 const load = v => { if (v && typeof v === 'object') { st = Object.assign(st, v); st.done = Object.assign({}, v.done || {}); st.m = Object.assign({ google: true, email: false, apple: false }, v.m || {}); } };
 try { load(JSON.parse(localStorage.getItem(K) || 'null')); } catch (e) {}
 const $ = q => document.querySelector(q);
@@ -221,9 +222,10 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 /* values derived from what was typed */
 const refOf = u => { const t = String(u || '').trim(); const m = /^(?:https?:\/\/)?([a-z0-9]{15,30})\.supabase\.co/i.exec(t) || /^([a-z0-9]{15,30})$/i.exec(t); return m ? m[1].toLowerCase() : ''; };
 const D = () => { const gh = st.gh, gl = gh.toLowerCase(), ref = refOf(st.url); return {
-  gh: gh || 'YOURNAME', ghd: (gl || 'yourname') + '.github.io', site: 'https://' + (gl || 'yourname') + '.github.io/neura/',
+  gh: gh || 'YOURNAME', repo: st.repo || 'neura', ghd: (gl || 'yourname') + '.github.io', site: 'https://' + (gl || 'yourname') + '.github.io/' + (st.repo || 'neura') + '/',
+  cfgpath: st.www ? 'www/js/config.js' : 'js/config.js',
   ref: ref || 'YOUR-PROJECT-REF', sbp: 'https://supabase.com/dashboard/project/' + (ref || '_'), dom: st.dom || 'yourdomain.com' }; };
-const fillT = t => { const d = D(); return String(t).replace(/\{(gh|ghd|site|ref|sbp|dom)\}/g, (_, k) => d[k]); };
+const fillT = t => { const d = D(); return String(t).replace(/\{(gh|repo|ghd|site|cfgpath|ref|sbp|dom)\}/g, (_, k) => d[k]); };
 const val = c => typeof c === 'function' ? c() : fillT(c);
 const js = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/[\r\n\u2028\u2029]+/g, ' ');
 function cfgText() {
@@ -268,6 +270,7 @@ function keyCheck(k) {
 }
 const CHK = {
   gh: v => !v ? ['', ''] : /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(v) ? ['ok', 'Your website will be ' + D().site] : ['warn', 'GitHub usernames use only letters, numbers and single dashes.'],
+  repo: v => !v ? ['', ''] : /^[A-Za-z0-9._-]{1,100}$/.test(v) ? ['ok', 'Your website will be ' + D().site] : ['warn', 'Repository names use letters, numbers, dots, dashes and underscores.'],
   url: v => !v ? ['', ''] : refOf(v) ? ['ok', 'Project ' + refOf(v) + '. The Supabase links on this page now open your project.'] : ['warn', 'Paste the Project URL from Connect. It looks like https://abcdefghijklmnopqrst.supabase.co'],
   key: v => st.keyMsg || keyCheck(v),
   owner: v => ['', ''],
@@ -276,6 +279,7 @@ const CHK = {
 };
 const CLEAN = {
   gh: v => v.trim().replace(/^https?:\/\//i, '').replace(/^github\.com\//i, '').replace(/\.github\.io.*$/i, '').replace(/[/@\s].*$/, '').slice(0, 39),
+  repo: v => v.trim().replace(/^https?:\/\/github\.com\/[^/]+\//i, '').replace(/\.git$/i, '').replace(/[/\s].*$/, '').slice(0, 100),
   url: v => v.trim().slice(0, 200),
   key: v => v.trim().replace(/\s+/g, '').slice(0, 1200),
   owner: v => v.replace(/[\r\n]+/g, ' ').slice(0, 80),
@@ -333,18 +337,20 @@ function fills() {
   document.querySelectorAll('a[data-l]').forEach(a => { a.href = fillT(links[+a.dataset.l]); });
   const miss = cfgMissing();
   document.querySelectorAll('[data-cst]').forEach(p => { p.className = 'cst ' + (miss.length ? 'warn' : 'ok'); p.textContent = miss.length ? 'Still missing: ' + miss.join(', ') + '. Fill those in first, then copy.' : 'Ready to copy. Every time you change a box or a tick, copy it again and update config.js on GitHub.'; });
-  document.querySelectorAll('[data-t]').forEach(c => { const k = c.dataset.t; c.checked = k === 'claude' ? !!st.claude : !!st.m[k]; });
+  document.querySelectorAll('[data-t]').forEach(c => { const k = c.dataset.t; c.checked = k === 'claude' || k === 'www' ? !!st[k] : !!st.m[k]; });
   Object.keys(F).forEach(k => { const m = $('#m-' + k); if (!m) return; const [cls, txt] = CHK[k](st[k]); m.className = 'fm ' + cls; m.textContent = txt; });
 }
 /* saving: this browser first, then the account copy when the page runs inside Claude */
 let db = null, ref = null, busy = false, again = false, pt = 0;
-const pub = () => ({ done: st.done, gh: st.gh, url: st.url, key: st.key, owner: st.owner, mail: st.mail, dom: st.dom, m: st.m, claude: st.claude, u: st.u });
+const pub = () => ({ done: st.done, gh: st.gh, repo: st.repo, www: st.www, url: st.url, key: st.key, owner: st.owner, mail: st.mail, dom: st.dom, m: st.m, claude: st.claude, u: st.u });
 async function push() { if (!ref) return; if (busy) { again = true; return; } busy = true; try { await ref.set(pub()); } catch (e) {} busy = false; if (again) { again = false; push(); } }
 function save() { st.u = Date.now(); try { localStorage.setItem(K, JSON.stringify(pub())); } catch (e) {} clearTimeout(pt); pt = setTimeout(push, 600); }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
 function setInputs() { Object.keys(F).forEach(k => { const el = $('#f-' + k); if (el && document.activeElement !== el) el.value = st[k] || ''; }); }
 document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.f; if (!k) return;
+  const gm = k === 'gh' && /github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+?)(?:\.git)?\/?$/i.exec(e.target.value.trim());
+  if (gm) { st.gh = gm[1]; st.repo = gm[2]; e.target.value = gm[1]; const r = $('#f-repo'); if (r) r.value = gm[2]; save(); fills(); return; }
   const v = CLEAN[k](e.target.value);
   st.keyMsg = null;
   if (k === 'key') { const r = keyCheck(v); if (r[0] === 'bad') { st.key = ''; e.target.value = ''; st.keyMsg = r; save(); fills(); return; } }
@@ -354,7 +360,7 @@ document.addEventListener('change', e => {
   const id = e.target.dataset && e.target.dataset.id;
   if (id) { if (e.target.checked) st.done[id] = Date.now(); else delete st.done[id]; save(); paint(); return; }
   const t = e.target.dataset && e.target.dataset.t;
-  if (t) { if (t === 'claude') st.claude = e.target.checked; else st.m[t] = e.target.checked; save(); fills(); toast('Settings file updated. Copy it again for GitHub.'); }
+  if (t) { if (t === 'claude' || t === 'www') st[t] = e.target.checked; else st.m[t] = e.target.checked; save(); fills(); toast(t === 'www' ? 'Links updated for your repository.' : 'Settings file updated. Copy it again for GitHub.'); }
 });
 function selectPre(btn) { const p = btn.parentNode.querySelector('pre'); const r = document.createRange(); r.selectNodeContents(p); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
 document.addEventListener('click', e => {
